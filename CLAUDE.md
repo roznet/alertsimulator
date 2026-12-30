@@ -34,9 +34,12 @@ xcodebuild -project alertsimulator.xcodeproj -scheme alertsimulator \
   -destination 'platform=iOS Simulator,name=iPhone 17' test
 ```
 
-- The shared scheme still lists an `alertsimulatorUITests` target that no longer exists.
-- There is no CI yet, so a cloud agent can't compile anything: say so, never claim a Swift change works.
-- Data tools: `pip install -r requirements.txt`, then `python update_alerts.py` from `data/`.
+- CI (`.github/workflows/main.yml`) runs the unit tests on an iPad simulator and `data/check_data.py`, on every push to any
+  branch. A cloud agent (no Xcode) has no other way to compile: never claim a Swift change works before its run is green.
+  A test job "not acquired by Runner" never started: GitHub had no Mac free, and it says nothing about the code.
+- Banners, Focus and a launch from a tap need a real device. Say what was not checked.
+- The scheme starts tests with `-alerts_data_url none:`, so they use the bundled alerts and never the network.
+- Data tools: `pip install -r requirements.txt`, then `python update_alerts.py` from `data/` and `python data/check_data.py`.
 
 ## Things that bite
 

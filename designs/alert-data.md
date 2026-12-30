@@ -66,6 +66,9 @@ version is newer, saves it in Documents. At launch the newer of that file and th
 
 ## Tools
 
+- `check_data.py` (run by CI): spreadsheet and JSON are the same, values are ones the app knows, uids are unique, and every
+  G6 warning or caution has exactly one checklist or is listed in `known_checklist_gaps.json`. It checks the data, not how the
+  app matches.
 - `update_alerts.py --validate` compares **counts** per aircraft and type, not content. Its examples use `-j`, which
   doesn't exist: the JSON is given with `-o`. The content was compared separately on 2026-12-30 and is identical.
 - `CHECKLIST_README.md` has old file names and refers to a Swift file that is gone.

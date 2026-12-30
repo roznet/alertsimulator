@@ -45,5 +45,5 @@ Read from the code, not reproduced on a device, unless noted. Numbers refer to `
 
 ## Tests
 
-`MockNotificationCenter` stands in for the system. `testNotificationHandling` posts the event it then waits for, so it
-tests nothing of ours and can hang if the post comes first. Nothing covers taps, relaunch or the foreground.
+`MockNotificationCenter` stands in for the system. Taps are tested through `handleTap(identifier:)`, because a
+`UNNotificationResponse` can't be created in a test. Nothing covers a relaunch or the foreground.

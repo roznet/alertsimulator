@@ -1,6 +1,6 @@
 # Modernization: review and plan
 
-> Review of version 1.3 and a proposed plan. **Status: proposal, nothing built (2026-12-30).**
+> Review of version 1.3 and a proposed plan. **Status: phase 0 started (2026-12-30): CI, tests and data check.**
 
 **Method:** all the Swift code, data and tools were read, and the data findings computed by script. The app wasn't run (no Xcode
 in the cloud), so faults of behaviour are read from the code and need a check on a device.
@@ -53,7 +53,7 @@ one screen. Don't start with the looks: a better looking app that opens the wron
 
 ### Code and tests
 
-16. `testKnowledgeQuestionIntegration` fails by chance about 1 run in 13, `testNotificationHandling` can hang, and the
+16. (Fixed.) `testKnowledgeQuestionIntegration` fails by chance about 1 run in 13, `testNotificationHandling` can hang, and the
     scheme names a missing target. All must go before CI can be trusted.
 17. Files are decoded again on each access, including 300 KB of checklists when an alert is shown.
 18. Swift 5 mode hides the threading faults. RZUtils and FMDB are there for two property wrappers and a logger.
