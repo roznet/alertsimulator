@@ -3,8 +3,9 @@
 iOS app (iPhone and iPad, SwiftUI) that sends a pilot simulated cockpit alerts at intervals during a
 flight, as local notifications, so they can practise the response. Also asks aircraft knowledge questions.
 
-**How it is used** (owner, 2026-12-30): alone, in cruise, when there is little to do. A random alert comes up looking
-like the real CAS. The pilot then goes through the motions: find the checklist, think through the decision, locate every
+**How it is used** (owner, 2026-12-30): alone, in cruise, when there is little to do, **mostly on an iPad with ForeFlight in
+front and this app in the background**. A notification comes; tapping it opens the app on an alert that looks like the real
+CAS. iPad comes first, in portrait and landscape; iPhone must work too. The pilot then goes through the motions: find the checklist, think through the decision, locate every
 knob and switch it would need. The app supplies the alert; the pilot does the work, in the aircraft.
 
 Start with `designs/INDEX.md`. `README.md` is out of date where it disagrees with this file.

@@ -21,6 +21,12 @@
 | In front | Banner over the app. `CASView` **keeps the old alert** until the banner is tapped (`willPresent` only sets presentation options) |
 | A Focus is on | Silenced, unless the user allowed the app |
 
+The first row is how the owner uses it: ForeFlight in front on an iPad, this app behind. When iPadOS has ended the app
+in the meantime, the tap launches it, so the launch path must be as reliable as the resume path.
+
+By default a banner leaves after a few seconds. The app can't change that; the user can, in the iPad's Settings, Notifications, Alert
+Simulator, Banner Style: Persistent. Worth a hint in the app's setup.
+
 ## Known faults
 
 Read from the code, not reproduced on a device, unless noted. Numbers refer to `modernization.md`.

@@ -4,7 +4,7 @@
 
 **Method:** all the Swift code, data and tools were read, and the data findings computed by script. The app wasn't run (no Xcode
 in the cloud), so faults of behaviour are read from the code and need a check on a device.
-**Use** (owner, 2026-12-30): alone, in cruise, to fill quiet time. A random alert that looks like the CAS, then the pilot finds
+**Use** (owner, 2026-12-30): alone, in cruise, on an iPad with ForeFlight in front. The way in is a tap on a notification. A random alert that looks like the CAS, then the pilot finds
 the checklist, thinks through the decision and locates the controls. See `CLAUDE.md`.
 **Related:** `architecture.md`, `notifications.md`, `alert-data.md`.
 
@@ -34,7 +34,8 @@ one screen. Don't start with the looks: a better looking app that opens the wron
 ### Reliability
 
 5. The flight may not end by itself, and ends late after a relaunch.
-6. Taps that launch the app can be lost, and shared state is changed from several threads.
+6. **Taps that launch the app can be lost**, and shared state is changed from several threads. This is the main way in: behind a
+   large app in front, iPadOS can end this one to free memory, and the tap then has to launch it.
 7. More than 64 alerts can be scheduled.
 8. An alert that arrives with the app in front, or whose banner is missed, isn't shown.
 
@@ -88,7 +89,7 @@ notifications and their actions are mirrored.
 4. **History, small:** the list of alerts given, to look at again on the ground, with a mark for "review this one" that makes it
    come back more often. No scores or response times.
 
-iPad: CAS and checklist side by side, once the checklist is asked for. A `Theme` with named colours, as in ConnectStats, in light and dark; the CAS is always black.
+iPad is the main device: CAS and checklist side by side in landscape, one above the other in portrait. A `Theme` with named colours, as in ConnectStats, in light and dark; the CAS is always black.
 
 ### Code
 

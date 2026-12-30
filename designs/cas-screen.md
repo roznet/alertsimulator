@@ -5,7 +5,7 @@
 ## Reference
 
 SR2x with Cirrus Perspective+ (aircraft `S22TG6`), Garmin Pilot's Guide 190-02183-03 Rev. A, Appendix A, page 501, given by
-the owner. Don't commit the page. Other aircraft may look different: ask for a reference, don't guess.
+the owner, and page 11 for the whole display. Don't commit the pages. Other aircraft may look different: ask for a reference, don't guess.
 
 | Element | On the aircraft | App 1.3 |
 |---|---|---|
@@ -19,13 +19,28 @@ It must be right in the CAS window, the softkey and the notification.
 
 ## Behaviour proposed
 
-1. Quiet: horizon only, softkeys **Alert now, Setup, Timer, Alerts**. The app's controls are softkeys too.
-2. New alert: the message flashes and the last softkey shows its level.
+1. Quiet: no message, softkeys **Alert now, Setup, Timer, Alerts**. The app's controls are softkeys too.
+2. New alert, also when opened from its notification: the message flashes and the last softkey shows its level.
 3. Pressing it acknowledges: flashing stops, the Alerts window opens, the key says "Alerts" again and opens or closes the window.
 4. The message stays until **Clear**. **Checklist** opens the answer; if several fit, it asks which one.
 5. Situations and questions are not CAS messages: only in the Alerts window, softkey "Message".
 
 Flashing on every new alert, and the softkey acknowledging it, are assumptions: the page only says so for a rise in level. Owner to confirm.
 
-**Differences from the aircraft, on purpose:** text is larger, to read at arm's length; and there is **no altitude, speed or
-attitude**. A made-up altitude on a screen next to the real instruments could be read by mistake.
+## Layout
+
+The whole display, as on the PFD: airspeed tape at the left, attitude in the middle, altitude tape right of it, CAS window right of
+that just below the horizon, compass below the attitude, Alerts window at the lower right, a row of softkeys along the bottom
+with the level key last.
+
+| Space | Layout |
+|---|---|
+| iPad landscape | Whole PFD. The checklist opens on the left half; CAS and Alerts stay visible at the right |
+| iPad portrait | The same, taller. The checklist opens above, the PFD below next to the softkeys |
+| Split View beside another app | PFD as in portrait. The checklist covers it |
+| iPhone | Horizon, CAS window and Alerts window at full width; no tapes or compass. The checklist covers it |
+
+Choose by the size of the window, never by device: the iPad window can be any size.
+
+**Differences from the aircraft, on purpose:** text is larger, to read at arm's length; and the instruments are drawn **without
+values** (dashes, wings level). A made-up altitude or heading next to the real instruments could be read by mistake.
