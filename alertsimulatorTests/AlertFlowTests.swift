@@ -29,7 +29,8 @@ class MockNotificationCenter: UserNotificationCenter {
 }
 
 
-struct AlertFlowTests {
+// One at a time: these tests share UserDefaults and NotificationCenter.default
+@Suite(.serialized) struct AlertFlowTests {
     
     // MARK: - Setup
     private func setupTestEnvironment() -> (AlertManager, Flight, NotificationManager) {
@@ -83,38 +84,48 @@ struct AlertFlowTests {
     }
     
     // MARK: - Notification Handling Tests
-    @Test func testNotificationHandling() async throws {
-        var (manager, _, notificationManager) = setupTestEnvironment()
-        let testParameters = AlertParameters()
 
-        // Create a test alert
-        let testAlert = manager.drawNextAlert(alertParameters: testParameters)
-        let trackedAlert = TrackedAlert(date: Date().addingTimeInterval(1), alert: testAlert)
+    /// Alerts posted through `didReceiveSimulatedAlert`. Posting is synchronous, so there is nothing to wait for.
+    private final class AlertRecorder {
+        private(set) var alerts: [FlightAlert] = []
+        private var token: (any NSObjectProtocol)?
 
-        // Schedule the alert
-        notificationManager.scheduleNext(tracked: trackedAlert)
-
-        // Listen for the notification using async sequence
-        let receivedAlert: FlightAlert? = await withTaskGroup(of: FlightAlert?.self) { group in
-            group.addTask {
-                for await notification in NotificationCenter.default.notifications(named: .didReceiveSimulatedAlert) {
-                    if let alert = notification.object as? FlightAlert {
-                        return alert
-                    }
+        init() {
+            token = NotificationCenter.default.addObserver(forName: .didReceiveSimulatedAlert, object: nil, queue: nil) { [weak self] notification in
+                if let alert = notification.object as? FlightAlert {
+                    self?.alerts.append(alert)
                 }
-                return nil // fallback
             }
-
-            // Simulate the notification (like UNUserNotificationCenter would call your delegate)
-            NotificationCenter.default.post(name: .didReceiveSimulatedAlert, object: testAlert)
-
-            return await group.next() ?? nil
         }
 
-        #expect(receivedAlert?.uid == testAlert.uid)
+        deinit {
+            if let token { NotificationCenter.default.removeObserver(token) }
+        }
     }
-    
- 
+
+    @Test func testTapShowsTheScheduledAlert() {
+        let (_, _, notificationManager) = setupTestEnvironment()
+        let alert = FlightAlert(category: .emergency, action: .simulate, alertType: .cas, message: "TEST TAP", uid: 900_001)
+        let tracked = TrackedAlert(date: Date().addingTimeInterval(60), alert: alert)
+        notificationManager.scheduleNext(tracked: tracked)
+
+        let recorder = AlertRecorder()
+        notificationManager.handleTap(identifier: tracked.identifier)
+
+        #expect(recorder.alerts == [alert])
+        #expect(notificationManager.lastNotification?.identifier == tracked.identifier)
+    }
+
+    @Test func testTapOnUnknownNotificationShowsNothing() {
+        let (_, _, notificationManager) = setupTestEnvironment()
+
+        let recorder = AlertRecorder()
+        notificationManager.handleTap(identifier: "unknown")
+
+        #expect(recorder.alerts.isEmpty)
+        #expect(notificationManager.lastNotification == nil)
+    }
+
     // MARK: - Knowledge Question Integration Tests
     @Test func testKnowledgeQuestionIntegration() async throws {
         var (manager, _, _) = setupTestEnvironment()
@@ -122,24 +133,11 @@ struct AlertFlowTests {
         // Set knowledge question proportion to 50%
         let testParameters = AlertParameters(knowledgeQuestionProportion: 0.5)
         
-        // Generate multiple alerts and count knowledge questions
-        var knowledgeQuestionCount = 0
-        var totalAlerts = 0
-        
-        for _ in 0..<20 {
-            let alert = manager.drawNextAlert(alertParameters: testParameters)
-            if alert.uid == -2 {
-                knowledgeQuestionCount += 1
-            }
-            totalAlerts += 1
-        }
-        
-        // Verify knowledge questions are being generated
-        #expect(knowledgeQuestionCount > 0)
-        
-        // Verify proportion is roughly correct (within 20% of target)
-        let proportion = Double(knowledgeQuestionCount) / Double(totalAlerts)
-        #expect(abs(proportion - 0.5) < 0.2)
+        // With 1000 draws, a share more than 0.1 from 0.5 is over 6 standard deviations away: it doesn't happen by chance
+        let draws = 1000
+        let questions = (0..<draws).filter { _ in manager.drawNextAlert(alertParameters: testParameters).uid == -2 }.count
+
+        #expect(abs(Double(questions) / Double(draws) - 0.5) < 0.1)
     }
     
     // MARK: - State Management Tests

@@ -179,15 +179,21 @@ class NotificationManager : NSObject, UNUserNotificationCenterDelegate {
     var lastNotification : TrackedAlert? = nil
     
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
-        if let tracked = self.trackedNotifications[response.notification.request.identifier] {
+        self.handleTap(identifier: response.notification.request.identifier)
+        completionHandler()
+    }
+
+    /// The user tapped the notification with this identifier. Apart from the delegate method because
+    /// tests can't create a `UNNotificationResponse`.
+    func handleTap(identifier: String) {
+        if let tracked = self.trackedNotifications[identifier] {
             Logger.app.info("didReceive alert: \(tracked.summaryDescription)")
             self.lastNotification = tracked
             NotificationCenter.default.post(name: .didReceiveSimulatedAlert, object: tracked.flightAlert)
             NotificationCenter.default.post(name: .notificationWereUpdated, object: tracked.flightAlert)
             self.trackedNotifications.removeValue(forKey: tracked.identifier)
         }else {
-            Logger.app.error("didReceive unknown alert identifier: \(response.notification.request.identifier)")
+            Logger.app.error("didReceive unknown alert identifier: \(identifier)")
         }
-        completionHandler()
     }
 }

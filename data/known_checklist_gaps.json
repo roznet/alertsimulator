@@ -1,0 +1,84 @@
+{
+  "6": {
+    "message": "ANTI ICE PRESS",
+    "checklists": [
+      "Low Pressure",
+      "High Pressure"
+    ]
+  },
+  "7": {
+    "message": "ANTI ICE PRESS",
+    "checklists": [
+      "Low Pressure",
+      "High Pressure"
+    ]
+  },
+  "14": {
+    "message": "AP MISCOMPARE",
+    "checklists": []
+  },
+  "15": {
+    "message": "AP/PFD DIF ADC",
+    "checklists": []
+  },
+  "16": {
+    "message": "AP/PFD DIF AHRS",
+    "checklists": []
+  },
+  "21": {
+    "message": "FLAP OVERSPEED",
+    "checklists": []
+  },
+  "24": {
+    "message": "ICE DETECT FAIL",
+    "checklists": []
+  },
+  "25": {
+    "message": "ICING DETECTED",
+    "checklists": []
+  },
+  "26": {
+    "message": "LRG MAG VAR",
+    "checklists": []
+  },
+  "30": {
+    "message": "NO ADC MODES",
+    "checklists": []
+  },
+  "31": {
+    "message": "NO VERT MODES",
+    "checklists": []
+  },
+  "41": {
+    "message": "START ENGAGED",
+    "checklists": [
+      "Start Engaged On-Ground",
+      "Start Engaged In-Flight"
+    ]
+  },
+  "48": {
+    "message": "CHT",
+    "checklists": [
+      "High Cylinder Head Temperature On Ground",
+      "High Cylinder Head Temperature In-Flight"
+    ]
+  },
+  "52": {
+    "message": "FUEL FLOW",
+    "checklists": [
+      "High Fuel Flow On-Ground",
+      "High Fuel Flow In-Flight"
+    ]
+  },
+  "57": {
+    "message": "HIGH FUEL FLOW",
+    "checklists": []
+  },
+  "68": {
+    "message": "START ENGAGED",
+    "checklists": [
+      "Start Engaged On-Ground",
+      "Start Engaged In-Flight"
+    ]
+  }
+}
