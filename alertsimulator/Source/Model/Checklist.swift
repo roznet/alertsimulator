@@ -35,4 +35,20 @@ struct Checklist: Codable, Identifiable {
         let decoder = JSONDecoder()
         return try decoder.decode([Checklist].self, from: data)
     }
-} 
+}
+
+/// A step and how deep it is, for a flat list
+struct ChecklistLine: Identifiable {
+    let step: ChecklistItem
+    let depth: Int
+    var id: String { step.id }
+}
+
+extension Checklist {
+    var lines: [ChecklistLine] {
+        func flatten(_ steps: [ChecklistItem], _ depth: Int) -> [ChecklistLine] {
+            steps.flatMap { [ChecklistLine(step: $0, depth: depth)] + flatten($0.subSteps, depth + 1) }
+        }
+        return flatten(steps, 0)
+    }
+}

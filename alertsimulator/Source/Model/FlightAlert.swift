@@ -58,6 +58,9 @@ struct FlightAlert : Codable, CustomStringConvertible, Hashable {
         }
     }
     
+    /// Three questions of one section, drawn by `AlertManager`. Not in the data.
+    static let knowledgeQuestionUid = -2
+    
     let category : Category
     let action : Action
     let priority : Priority
@@ -99,49 +102,29 @@ struct FlightAlert : Codable, CustomStringConvertible, Hashable {
         self.aircraftName = aircraftName
     }
     
-    var title : String {
-        return "\(category) \(alertType)"
+    /// Many messages in the data end with a space, often a non-breaking one
+    var trimmedMessage : String {
+        (message ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     }
-    
-    var fullMessage : String {
-        var parts : [String] = []
-        if let message = self.message {
-            parts.append(message)
-        }
-        if let submessage = self.submessage, !submessage.isEmpty {
-            parts.append(submessage)
-        }
-        return parts.joined(separator: " ")
+
+    var trimmedSubmessage : String {
+        (submessage ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     }
-   
-    var casMessage : CASMessage {
-        if self.alertType == .cas {
-            return CASMessage(category: self.category, message: self.message ?? "Alert", submessage: self.submessage ?? "")
-        }else if self.alertType == .memory {
-            return CASMessage(category: self.category, message: "MEMORY", submessage: self.fullMessage)
-        }else{
-            if let submessage = self.submessage, !submessage.isEmpty {
-                return CASMessage(category: self.category, message: self.message ?? "", submessage: submessage)
-            }else{
-                return CASMessage(category: self.category, message: "", submessage: self.message ?? "")
+
+    /// As on the CAS. The message and description of a caution and a warning can be the same: only this tells them apart
+    var levelDescription : String {
+        switch alertType {
+        case .cas:
+            switch category {
+            case .emergency: return "WARNING"
+            case .abnormal: return "CAUTION"
+            case .normal: return "ADVISORY"
             }
+        case .memory: return "MEMORY ITEMS"
+        case .situation: return ""
         }
     }
-    
-    func hasChecklist(in aircraft: Aircraft) -> Bool {
-        // Only check for checklists if this is a CAS message in EMERGENCY or ABNORMAL category
-        guard alertType == .cas,
-              (category == .emergency || category == .abnormal),
-              let message = self.message else {
-            return false
-        }
-        
-        // Find matching checklist
-        return aircraft.checklists.contains { checklist in
-            checklist.alert == message
-        }
-    }
-    
+
     var uniqueIdentifier: String {
         var vals : [String] = ["\(self.uid)", category.uniqueIdentifier, alertType.uniqueIdentifier]
         if let message = message {
@@ -284,7 +267,9 @@ struct FlightAlert : Codable, CustomStringConvertible, Hashable {
                     try self.saveNewAlertsData(data)
                     Logger.app.info("New alerts data saved")
                     // Reload alerts
-                    self.available = alertsData.alerts
+                    DispatchQueue.main.async {
+                        self.available = alertsData.alerts
+                    }
                     Settings.shared.alertsDataVersion = alertsData.version
                 }
                 
@@ -345,17 +330,5 @@ struct FlightAlert : Codable, CustomStringConvertible, Hashable {
                lhs.message == rhs.message &&
                lhs.submessage == rhs.submessage &&
                lhs.aircraftName == rhs.aircraftName
-    }
-}
-
-extension FlightAlert {
-    var notificationContent: UNNotificationContent {
-        let content = UNMutableNotificationContent()
-        
-        content.title = title
-        content.body = message ?? ""
-        content.sound = UNNotificationSound.default
-        
-        return content
     }
 }

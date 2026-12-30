@@ -1,0 +1,56 @@
+name: CI
+
+on: [push]
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v5
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.12'
+    - run: pip install openpyxl==3.1.5
+    - run: python data/check_data.py
+
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@v5
+    - name: Pick a simulator
+      # The newest iPad there is: names change with each image, and iPad is the main device
+      run: |
+        xcodebuild -version
+        xcrun simctl list devices available -j > devices.json
+        id=$(jq -r '[.devices | to_entries[] | select(.key | test("iOS-")) | .key as $os
+          | .value[] | select(.name | startswith("iPad")) | {udid, name,
+          v: ($os | capture("iOS-(?<a>\\d+)-(?<b>\\d+)") | [(.a|tonumber), (.b|tonumber)])}]
+          | sort_by(.v) | last | (.name + "\n" + .udid)' devices.json | tee /dev/stderr | tail -1)
+        echo "SIMULATOR=$id" >> "$GITHUB_ENV"
+    - name: Test
+      # xcodebuild passes TEST_RUNNER_X to the tests as X
+      env:
+        TEST_RUNNER_SCREENSHOTS: /tmp/screenshots
+      run: |
+        # The status is xcodebuild's, not grep's
+        set +e
+        xcodebuild test -project alertsimulator.xcodeproj -scheme alertsimulator \
+          -destination "id=$SIMULATOR" -onlyUsePackageVersionsFromResolvedFile \
+          -resultBundlePath results.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | tee test.log \
+          | grep -E '(error|warning): |(✔|✘) |Test run|\*\* '
+        exit "${PIPESTATUS[0]}"
+    - name: Screenshots
+      if: always()
+      uses: actions/upload-artifact@v5
+      with:
+        name: screenshots
+        path: /tmp/screenshots
+        if-no-files-found: warn
+        retention-days: 14
+    - name: Summary
+      if: always()
+      run: xcrun xcresulttool get test-results summary --path results.xcresult || tail -60 test.log

@@ -44,8 +44,34 @@ struct TrackedAlert : Codable {
     }
 }
 
+// MARK: - Notification
+
 extension TrackedAlert {
+    private static let userInfoKey = "trackedAlert"
+
+    /// Carries the whole alert, so that opening it never depends on what the app remembers
     var notificationContent : UNNotificationContent {
-        return self.flightAlert.notificationContent
+        let content = UNMutableNotificationContent()
+        content.title = flightAlert.trimmedMessage
+        content.subtitle = flightAlert.levelDescription
+        content.body = flightAlert.trimmedSubmessage
+        content.sound = .default
+        content.interruptionLevel = .timeSensitive
+        if let data = try? JSONEncoder().encode(self) {
+            content.userInfo = [Self.userInfoKey: data]
+        }
+        return content
+    }
+
+    init?(request: UNNotificationRequest) {
+        if let data = request.content.userInfo[Self.userInfoKey] as? Data,
+           let tracked = try? JSONDecoder().decode(TrackedAlert.self, from: data) {
+            self = tracked
+        } else if let tracked = Settings.shared.currentFlightAlerts.first(where: { $0.identifier == request.identifier }) {
+            // Scheduled by version 1.3, which sent only the identifier
+            self = tracked
+        } else {
+            return nil
+        }
     }
 }

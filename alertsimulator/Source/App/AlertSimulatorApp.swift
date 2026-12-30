@@ -28,7 +28,6 @@ import OSLog
 
 @main
 struct AlertSimulatorApp: App {
-    public static let worker = DispatchQueue(label: "net.ro-z.alertsimulator.worker")
     public static let notificationManager = NotificationManager()
     
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate: AppDelegate
@@ -42,12 +41,8 @@ struct AlertSimulatorApp: App {
 
 class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
-        AlertSimulatorApp.notificationManager.fromSettings()
+        // Creating it sets the delegate: must be done before launch ends, or a tap that launches the app is lost
+        _ = AlertSimulatorApp.notificationManager
         return true
-    }
-    
-    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable : Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
-        Logger.app.info("Received remote notification: \(userInfo)")
-        completionHandler(.newData)
     }
 }

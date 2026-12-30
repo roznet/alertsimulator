@@ -23,42 +23,102 @@
 //  SOFTWARE.
 //
 
-
 import SwiftUI
-import OSLog
 
 struct ContentView: View {
-    @StateObject var alertViewModel: AlertViewModel = .init()
-    
+    @StateObject private var alertViewModel: AlertViewModel
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var showingTimer = false
+    @State private var showingSetup = false
+
+    init() {
+        _alertViewModel = StateObject(wrappedValue: AlertViewModel())
+    }
+
+    init(alertViewModel: AlertViewModel) {
+        _alertViewModel = StateObject(wrappedValue: alertViewModel)
+    }
+
     var body: some View {
-        VStack {
-            Text("Configure Flight Alerts")
-                .font(.largeTitle)
-                .bold()
-            AircraftView(alertViewModel: alertViewModel)
-            FlightControlView(alertViewModel: self.alertViewModel)
-            TimerPickerView(alertViewModel: alertViewModel)
-            NotificationsView(alertViewModel: self.alertViewModel)
-            Spacer()
-            VStack {
-                HStack() {
-                    Spacer()
-                    Button(action: {
-                        self.alertViewModel.clearAlerts()
-                    }) {
-                        Text("Clear Alerts")
-                    }
-                    .casButton()
-                }
-                CASView(casMessage: $alertViewModel.casMessage, alertViewModel: self.alertViewModel)
+        GeometryReader { geometry in
+            VStack(spacing: 0) {
+                display(in: geometry.size)
+                SoftkeyBar(keys: keys, alertsKey: alertsKey, blanks: geometry.size.width >= 700 ? 4 : 0)
             }
-            .background(Color.brown)
         }
-        .onAppear(){
-            self.alertViewModel.fromSettings()
+        .background(.black)
+        .preferredColorScheme(.dark)
+        .sheet(isPresented: $showingTimer) {
+            TimerView(alertViewModel: alertViewModel)
         }
-        .onDisappear {
-            self.alertViewModel.toSettings()
+        .sheet(isPresented: $showingSetup) {
+            SettingsView(alertViewModel: alertViewModel)
+        }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            switch phase {
+            case .active: alertViewModel.becameActive()
+            case .background: alertViewModel.enteredBackground()
+            default: break
+            }
+        }
+        .onChange(of: alertViewModel.alertCount) {
+            // An alert that comes must be seen
+            showingTimer = false
+            showingSetup = false
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .notificationWereUpdated)) { _ in
+            Task { await alertViewModel.countPending() }
+        }
+    }
+
+    @ViewBuilder
+    private func display(in size: CGSize) -> some View {
+        let pfd = PFDView(alertViewModel: alertViewModel)
+        if alertViewModel.answerOpen {
+            let panel = AnswerPanel(alertViewModel: alertViewModel)
+            switch PFDLayout.panel(in: size) {
+            case .beside:
+                HStack(spacing: 0) {
+                    panel.frame(width: size.width / 2)
+                    pfd
+                }
+            case .above:
+                VStack(spacing: 0) {
+                    panel.frame(height: size.height * 0.52)
+                    pfd
+                }
+            case .over:
+                panel
+            }
+        } else {
+            pfd
+        }
+    }
+
+    private var keys: [Softkey] {
+        let timer = Softkey(title: "Timer") { showingTimer = true }
+        guard let alert = alertViewModel.currentAlert else {
+            return [Softkey(title: "Alert now") { alertViewModel.generateSingleAlert() },
+                    Softkey(title: "Setup") { showingSetup = true },
+                    timer]
+        }
+        return [Softkey(title: alert.isKnowledgeQuestion ? "Answers" : "Checklist",
+                        look: alertViewModel.answerOpen ? .white : .normal,
+                        enabled: alertViewModel.hasAnswer) { alertViewModel.answerOpen.toggle() },
+                Softkey(title: "Clear") { alertViewModel.clearAlerts() },
+                timer]
+    }
+
+    /// Shows the level of a new alert until it is pressed
+    private var alertsKey: Softkey {
+        let action = { alertViewModel.pressAlertsKey() }
+        guard let level = alertViewModel.currentAlert?.level, !alertViewModel.acknowledged else {
+            return Softkey(title: "Alerts", look: alertViewModel.alertsWindowOpen ? .white : .normal, action: action)
+        }
+        switch level {
+        case .warning: return Softkey(title: level.rawValue, look: .warning, action: action)
+        case .caution: return Softkey(title: level.rawValue, look: .caution, action: action)
+        case .advisory, .message: return Softkey(title: level.rawValue, look: .white, action: action)
         }
     }
 }

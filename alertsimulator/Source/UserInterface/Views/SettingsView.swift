@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct SettingsView: View {
+    @ObservedObject var alertViewModel: AlertViewModel
+    @State private var aircraftName: String
     @Environment(\.dismiss) var dismiss
     @State private var alertRepeatThreshold: Double
     @State private var highPriorityMultiplier: Double
@@ -14,9 +16,11 @@ struct SettingsView: View {
     private static let defaultHighPriorityMultiplier: Double = 10.0
     private static let defaultMediumPriorityMultiplier: Double = 5.0
     private static let defaultLowPriorityMultiplier: Double = 1.0
-    private static let defaultKnowledgeQuestionProportion: Double = 0.0
+    private static let defaultKnowledgeQuestionProportion: Double = 0.1
     
-    init() {
+    init(alertViewModel: AlertViewModel) {
+        self.alertViewModel = alertViewModel
+        _aircraftName = State(initialValue: alertViewModel.selectedAircraftName)
         _alertRepeatThreshold = State(initialValue: Double(Settings.shared.alertRepeatThreshold))
         _highPriorityMultiplier = State(initialValue: Settings.shared.highPriorityMultiplier)
         _mediumPriorityMultiplier = State(initialValue: Settings.shared.mediumPriorityMultiplier)
@@ -25,8 +29,20 @@ struct SettingsView: View {
     }
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
+                Section {
+                    Picker("Aircraft", selection: $aircraftName) {
+                        ForEach(alertViewModel.availableAircraftNames, id: \.self) { Text($0) }
+                    }
+                    LabeledContent("Alerts", value: "\(aircraft.alerts.filter { $0.priority != .none }.count)")
+                    LabeledContent("Knowledge questions", value: "\(aircraft.knowledgeQuestions?.knowledgeQuestionsCount ?? 0)")
+                } footer: {
+                    if alertViewModel.flightIsRunning && aircraftName != alertViewModel.selectedAircraftName {
+                        Text("Saving stops the alerts now running: they are for the \(alertViewModel.selectedAircraftName).")
+                    }
+                }
+                
                 Section(header: Text("Alert Repeat Prevention")) {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Minimum alerts before repeat")
@@ -85,14 +101,15 @@ struct SettingsView: View {
                     }
                 }
             }
-            .navigationTitle("Alert Settings")
+            .navigationTitle("Setup")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") {
                         dismiss()
                     }
                 }
-                ToolbarItem(placement: .principal) {
+                ToolbarItem(placement: .bottomBar) {
                     HStack {
                         Button(action: {
                             showHelp.toggle()
@@ -118,6 +135,8 @@ struct SettingsView: View {
         }
     }
     
+    private var aircraft: Aircraft { Aircraft(aircraftName: aircraftName) }
+    
     private func resetToDefaults() {
         alertRepeatThreshold = Self.defaultAlertRepeatThreshold
         highPriorityMultiplier = Self.defaultHighPriorityMultiplier
@@ -132,9 +151,13 @@ struct SettingsView: View {
         Settings.shared.mediumPriorityMultiplier = mediumPriorityMultiplier
         Settings.shared.lowPriorityMultiplier = lowPriorityMultiplier
         Settings.shared.knowledgeQuestionProportion = knowledgeQuestionProportion
+        if aircraftName != alertViewModel.selectedAircraftName {
+            alertViewModel.selectedAircraftName = aircraftName
+            alertViewModel.updateAircraft()
+        }
     }
 }
 
 #Preview {
-    SettingsView()
+    SettingsView(alertViewModel: AlertViewModel())
 } 
