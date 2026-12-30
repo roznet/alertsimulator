@@ -19,6 +19,11 @@ Alerts, checklists and questions: formats, how they are produced, remote update,
 Key exports: `FlightAlert`, `Checklist`, `KnowledgeQuestions`, `AlertsToSimulate.json`
 → Full doc: alert-data.md
 
+### cas-screen
+The aircraft display the main screen imitates, element by element, and the behaviour proposed. Read before touching `CASView`.
+Key exports: `CASView`, `CASMessage`
+→ Full doc: cas-screen.md
+
 ### modernization
 Review of the app (2026-12) and proposed plan: findings by severity, target design, phases, open decisions. Not built.
 → Full doc: modernization.md

@@ -81,7 +81,7 @@ notifications and their actions are mirrored.
 
 1. **CAS (main screen):** the whole screen is the display: message at the top, alerts window at the bottom, softkey that lights
    up red or amber. Quiet when there is no alert. Pressing the softkey opens and clears the alerts window, as in the aircraft. It
-   follows the layout of the aircraft chosen where they differ; this needs photos of the real displays as reference.
+   follows the layout of the aircraft chosen where they differ; details in `cas-screen.md`.
 2. **Controls,** in a small bar or sheet over it: **Alert now** (as important as the timer: the app is for quiet moments), or time and
    "about every N min" with Start, Pause and Stop. Aircraft and mix of cautions, warnings and questions behind it. Last values kept.
 3. **Checklist, on request:** opened once the pilot has found their own, to compare. Steps can be ticked. For questions: one at a time, then reveal.
@@ -118,7 +118,7 @@ Phases 0 to 2 are worth a release (1.4) by themselves.
 | Minimum iOS | 18 until phase 3, then 26 for the new design, as ConnectStats |
 | Who flies with it? | **Decided:** alone, in cruise. No quiet time by default, 15 min interval |
 | "Simulated" labels? | **Decided:** no. The whole app is a simulator |
-| Reference for the CAS screen | A photo or screenshot of the owner's display with a caution and a warning |
+| Reference for the CAS screen | **Given** for the G6, see `cas-screen.md`. Still needed for the other aircraft |
 | On ground or in flight for `CHT`, `FUEL FLOW`, `START ENGAGED` | Show both, labelled: the app can't know the phase |
 | Pilot's review of the alert to checklist links | Needed: an agent can propose them, not approve them |
 | Spreadsheet or text as source | CSV in the repo: an agent and a diff can read it, and Excel still opens it |
