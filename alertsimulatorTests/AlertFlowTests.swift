@@ -36,8 +36,8 @@ class MockNotificationCenter: UserNotificationCenter {
     private func setupTestEnvironment() -> (AlertManager, Flight, NotificationManager) {
         let manager = AlertManager()
         let aircraft = Aircraft(aircraftName: "SF50")
-        // Use much shorter duration and interval for testing
-        let flight = Flight(aircraft: aircraft, duration: 60, interval: 5) // 1 minute flight, 5 second intervals
+        // Minutes, not seconds: a slow machine must not reach the first alert while the test runs
+        let flight = Flight(aircraft: aircraft, duration: 3600, interval: 300)
         let mockCenter = MockNotificationCenter()
         
         let notificationManager = NotificationManager(center: mockCenter)
@@ -75,11 +75,10 @@ class MockNotificationCenter: UserNotificationCenter {
         // Get pending notifications
         let pendingAlerts = await notificationManager.getPendingNotifications()
         
-        #expect(pendingAlerts.count > 0)
-        
-        // Verify alert dates are in the future
+        // One every 5 minutes, none at the start or the end
+        #expect(pendingAlerts.count == 11)
         for alert in pendingAlerts {
-            #expect(alert.date > Date())
+            #expect(alert.date > flight.start && alert.date < flight.end)
         }
     }
     
