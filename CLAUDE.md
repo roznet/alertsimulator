@@ -1,0 +1,53 @@
+# Alert Simulator
+
+iOS app (iPhone and iPad, SwiftUI) that sends a pilot simulated cockpit alerts at intervals during a
+flight, as local notifications, so they can practise the response. Also asks aircraft knowledge questions.
+
+Start with `designs/INDEX.md`. `README.md` is out of date where it disagrees with this file.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `alertsimulator/Source/App/` | App entry, settings (UserDefaults), logging |
+| `alertsimulator/Source/Model/` | Flight, alert drawing, notifications, checklists, questions |
+| `alertsimulator/Source/UserInterface/` | SwiftUI views and the one view model, `AlertViewModel` |
+| `alertsimulatorTests/` | Unit tests (Swift Testing) |
+| `data/` | Alert, checklist and question data bundled in the app, their sources and Python tools |
+| `designs/` | Design docs |
+
+The only package is RZUtils (`RZUtilsSwift`: `UserStorage`, `CodableStorage`, `RZLogger`), which brings in FMDB.
+New files under `alertsimulator/` and `alertsimulatorTests/` join their target by themselves (synchronized
+folders). A new file in `data/` must be added to the project by hand to be bundled.
+
+## Build and test
+
+Needs a Mac with Xcode; deployment target iOS 18. Pick a simulator that exists (`xcrun simctl list devices available`).
+
+```bash
+xcodebuild -project alertsimulator.xcodeproj -scheme alertsimulator \
+  -destination 'platform=iOS Simulator,name=iPhone 17' test
+```
+
+- The shared scheme still lists an `alertsimulatorUITests` target that no longer exists.
+- There is no CI yet, so a cloud agent can't compile anything: say so, never claim a Swift change works.
+- Data tools: `pip install -r requirements.txt`, then `python update_alerts.py` from `data/`.
+
+## Things that bite
+
+- **What the app shows is what a pilot practises.** A wrong checklist is worse than none. If the match between
+  an alert and a checklist is not certain, show the choices or nothing, never the first one found.
+- **The same CAS text can be both a caution and a warning**, with different procedures (`M BUS 1`: low voltage
+  or high voltage). Never identify an alert by its message alone. See `designs/alert-data.md`.
+- **Alerts should be a surprise.** Don't show the time or content of the next one.
+- **Simulated must look simulated**, above all on a lock screen in a real aircraft.
+- **iOS keeps at most 64 pending notifications per app.** See `designs/notifications.md`.
+- **Notification callbacks can arrive on any thread.** Return to the main actor before touching state or timers.
+- **Installed apps download `AlertsToSimulate.json`** from the server. A new enum value or a missing field makes
+  older versions reject the whole file, so new fields must be optional and new enum values need a new URL.
+- Never edit `AlertsToSimulate.json` by hand: it is generated from the spreadsheet. Never reuse or change a `uid`.
+
+## Git
+
+- Default branch is `main`. Update the design docs in the same change as the code.
+- The repo is public: no keys, personal data or private hosts.
