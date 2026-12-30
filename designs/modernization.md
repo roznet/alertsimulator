@@ -4,6 +4,8 @@
 
 **Method:** all the Swift code, data and tools were read, and the data findings computed by script. The app wasn't run (no Xcode
 in the cloud), so faults of behaviour are read from the code and need a check on a device.
+**Use** (owner, 2026-12-30): alone, in cruise, to fill quiet time. A random alert that looks like the CAS, then the pilot finds
+the checklist, thinks through the decision and locates the controls. See `CLAUDE.md`.
 **Related:** `architecture.md`, `notifications.md`, `alert-data.md`.
 
 ## 1. In short
@@ -15,7 +17,7 @@ one screen. Don't start with the looks: a better looking app that opens the wron
 |---|---|
 | Rewrite? | Keep the model types and data. Rewrite `NotificationManager` and the view model, and rebuild the UI (about 2,000 lines, a fifth of it unused) |
 | Process | Lighter than ConnectStats: this file set, CI that runs the tests, one `implement-issue` skill. No review bot, migrations or fixture app until needed |
-| Biggest gap in the product | Nothing records what was practised. A debrief is worth more than any widget |
+| What to improve most | The likeness to the CAS, full screen, and an alert that comes as a surprise |
 
 ## 2. Findings
 
@@ -25,10 +27,9 @@ one screen. Don't start with the looks: a better looking app that opens the wron
    details in `alert-data.md`.
 2. **Alerts are not random in time.** `Settings.alertParameters` never sets `randomOffsetRange`, so it is 0 and alerts come at
    exact intervals. The screen also shows the time of the next one.
-3. **No protected phases.** `startFlight` doesn't pass `protectedStart` or `protectedEnd`: a simulated engine fire can come
-   during the approach. The code supports them and the tests cover them.
-4. **An alert can't be understood from its notification**: "emergency cas / M BUS 1", without `submessage`, and
-   nothing says it is simulated.
+3. **Quiet time is not connected.** `startFlight` doesn't pass `protectedStart` or `protectedEnd`. Minor: the app is started in
+   cruise, so it only matters when the time set runs into the descent.
+4. **The notification doesn't read like the CAS**: "emergency cas / M BUS 1", without `submessage`.
 
 ### Reliability
 
@@ -60,14 +61,13 @@ one screen. Don't start with the looks: a better looking app that opens the wron
 
 ### Alert delivery
 
-- **Content:** title `SIMULATED WARNING` or `SIMULATED CAUTION`, subtitle the CAS message, body the submessage.
+- **Content:** as on the CAS: title the message (`M BUS 1`), subtitle `WARNING` or `CAUTION`, body the submessage.
 - **Time Sensitive** level, with its entitlement, to get through Focus. It doesn't override the silent switch.
-- **Own sounds**, one for warnings and one for cautions. They must not copy a real aircraft's warning: the pilot has to
-  know at once that it's the phone. Audibility in a headset needs a try in the aircraft.
-- **Actions:** Handled, Show checklist, Repeat in 5 min. "Handled" records the time without opening the app.
+- **Own sounds**, one for warnings and one for cautions. Audibility in a headset needs a try in the aircraft.
+- **Action:** Repeat in 5 min, for when real work comes first. Tapping opens the CAS screen. No checklist action: it would give the answer away.
 - **Everything needed in `userInfo`** (alert uid, flight id), so a tap never depends on state loaded in time.
 - **Foreground:** show the alert full screen with sound and haptic, no banner. On becoming active, also read
-  delivered notifications and show the last one not handled.
+  delivered notifications and show the last one not seen.
 - **At most 60 scheduled.** Refuse shorter intervals for long flights rather than refill in the background, which iOS doesn't guarantee.
 - **State from the clock:** a flight runs if now is before its end. A timer only refreshes the screen.
 - **Permission** requested at the first start, with a line that says why.
@@ -79,15 +79,16 @@ notifications and their actions are mirrored.
 
 ### Screens
 
-1. **Setup:** aircraft, flight time and "about every N min" as presets with fine adjustment, quiet time at start and end,
-   mix of cautions, warnings and questions. One large Start button. Last values kept, 1 h 30 and 15 min at first.
-2. **In flight:** dark and calm. Time left, alerts given so far, pause, stop. A **pause** is needed: real work comes first.
-3. **Alert:** looks like the CAS window: black, red or amber, large text readable at arm's length, a permanent "SIMULATED" mark.
-   One main button, "Handled", then the checklist, whose steps can be ticked. Questions show one at a time: question, reveal, knew it or not.
-4. **Debrief:** what came, time to respond, own rating, checklist to review. Then a history per aircraft, and draws
-   that favour what was missed. This also makes the app useful on the ground.
+1. **CAS (main screen):** the whole screen is the display: message at the top, alerts window at the bottom, softkey that lights
+   up red or amber. Quiet when there is no alert. Pressing the softkey opens and clears the alerts window, as in the aircraft. It
+   follows the layout of the aircraft chosen where they differ; this needs photos of the real displays as reference.
+2. **Controls,** in a small bar or sheet over it: **Alert now** (as important as the timer: the app is for quiet moments), or time and
+   "about every N min" with Start, Pause and Stop. Aircraft and mix of cautions, warnings and questions behind it. Last values kept.
+3. **Checklist, on request:** opened once the pilot has found their own, to compare. Steps can be ticked. For questions: one at a time, then reveal.
+4. **History, small:** the list of alerts given, to look at again on the ground, with a mark for "review this one" that makes it
+   come back more often. No scores or response times.
 
-iPad: alert and checklist side by side. A `Theme` with named colours, as in ConnectStats, in light and dark; the alert screen is always dark.
+iPad: CAS and checklist side by side, once the checklist is asked for. A `Theme` with named colours, as in ConnectStats, in light and dark; the CAS is always black.
 
 ### Code
 
@@ -104,8 +105,8 @@ Each is one or two PRs and leaves the app working.
 | 0. Safety net | Fix the three test problems, CI running the tests on each push, a data check in Python (matching, spaces, unique uids), delete dead code and unused entitlements, correct the READMEs | CI is green and fails when a checklist match is ambiguous and not listed |
 | 1. Right content | Findings 1 to 4 on the current screen | Every S22TG6 CAS alert opens the right checklist, a choice, or none |
 | 2. Notifications | Findings 5 to 8, new content, actions, sounds | Checked on a phone: locked, killed, in front, Focus on, icon instead of banner |
-| 3. Screens | Setup, in flight, alert, checklist, iPad | Works at the largest text sizes and in landscape |
-| 4. Debrief | History, ratings, draws that favour what was missed | |
+| 3. Screens | CAS full screen, controls, checklist, iPad | Works at the largest text sizes and in landscape |
+| 4. History | Alerts given, "review this one", draws that favour those | |
 | 5. Data | Checklists for SF50 and S22TG7, checklists for situations, source in a text format that can be reviewed in a diff | |
 
 Phases 0 to 2 are worth a release (1.4) by themselves.
@@ -115,7 +116,9 @@ Phases 0 to 2 are worth a release (1.4) by themselves.
 | Question | Recommended |
 |---|---|
 | Minimum iOS | 18 until phase 3, then 26 for the new design, as ConnectStats |
-| Who flies with it: alone, or with an instructor or safety pilot? | Decides how loud and frequent the defaults are. Until known: quiet for the first and last 10 min, 15 min interval |
+| Who flies with it? | **Decided:** alone, in cruise. No quiet time by default, 15 min interval |
+| "Simulated" labels? | **Decided:** no. The whole app is a simulator |
+| Reference for the CAS screen | A photo or screenshot of the owner's display with a caution and a warning |
 | On ground or in flight for `CHT`, `FUEL FLOW`, `START ENGAGED` | Show both, labelled: the app can't know the phase |
 | Pilot's review of the alert to checklist links | Needed: an agent can propose them, not approve them |
 | Spreadsheet or text as source | CSV in the repo: an agent and a diff can read it, and Excel still opens it |

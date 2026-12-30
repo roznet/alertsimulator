@@ -3,6 +3,10 @@
 iOS app (iPhone and iPad, SwiftUI) that sends a pilot simulated cockpit alerts at intervals during a
 flight, as local notifications, so they can practise the response. Also asks aircraft knowledge questions.
 
+**How it is used** (owner, 2026-12-30): alone, in cruise, when there is little to do. A random alert comes up looking
+like the real CAS. The pilot then goes through the motions: find the checklist, think through the decision, locate every
+knob and switch it would need. The app supplies the alert; the pilot does the work, in the aircraft.
+
 Start with `designs/INDEX.md`. `README.md` is out of date where it disagrees with this file.
 
 ## Layout
@@ -40,7 +44,9 @@ xcodebuild -project alertsimulator.xcodeproj -scheme alertsimulator \
 - **The same CAS text can be both a caution and a warning**, with different procedures (`M BUS 1`: low voltage
   or high voltage). Never identify an alert by its message alone. See `designs/alert-data.md`.
 - **Alerts should be a surprise.** Don't show the time or content of the next one.
-- **Simulated must look simulated**, above all on a lock screen in a real aircraft.
+- **Look like the CAS.** The likeness (message at the top, alerts window and softkey at the bottom) is the point. The whole
+  app is a simulator, so don't add "simulated" labels (owner's decision).
+- **Finding the checklist is part of the exercise.** Never open it by itself: it is the answer, shown on request.
 - **iOS keeps at most 64 pending notifications per app.** See `designs/notifications.md`.
 - **Notification callbacks can arrive on any thread.** Return to the main actor before touching state or timers.
 - **Installed apps download `AlertsToSimulate.json`** from the server. A new enum value or a missing field makes
