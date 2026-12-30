@@ -37,6 +37,8 @@ xcodebuild -project alertsimulator.xcodeproj -scheme alertsimulator \
 - CI (`.github/workflows/main.yml`) runs the unit tests on an iPad simulator and `data/check_data.py`, on every push to any
   branch. A cloud agent (no Xcode) has no other way to compile: never claim a Swift change works before its run is green.
   A test job "not acquired by Runner" never started: GitHub had no Mac free, and it says nothing about the code.
+- CI also draws the real screens (`ScreenshotTests`) and keeps them as the `screenshots` artifact. Look at them after any change to a
+  view: `gh api repos/roznet/alertsimulator/actions/runs/<run>/artifacts`, then `.../artifacts/<id>/zip`.
 - Banners, Focus and a launch from a tap need a real device. Say what was not checked.
 - The scheme starts tests with `-alerts_data_url none:`, so they use the bundled alerts and never the network.
 - Data tools: `pip install -r requirements.txt`, then `python update_alerts.py` from `data/` and `python data/check_data.py`.

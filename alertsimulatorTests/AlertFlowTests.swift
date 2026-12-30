@@ -211,6 +211,22 @@ final class MockNotificationCenter: UserNotificationCenter {
         #expect(!model.flightIsRunning)
     }
 
+    /// The system may start the app in the background: saving then must not wipe what was saved before
+    @Test func testStartInTheBackgroundKeepsWhatWasSaved() {
+        let saved = (Settings.shared.currentAircraftName, Settings.shared.currentFlightAlerts)
+        defer { (Settings.shared.currentAircraftName, Settings.shared.currentFlightAlerts) = saved }
+        let tracked = TrackedAlert(date: Date(), alert: alert("CHT"))
+        Settings.shared.currentAircraftName = "SF50"
+        Settings.shared.currentFlightAlerts = [tracked]
+
+        let model = AlertViewModel(notificationManager: NotificationManager(center: MockNotificationCenter()))
+        model.enteredBackground()
+
+        #expect(model.selectedAircraftName == "SF50")
+        #expect(Settings.shared.currentAircraftName == "SF50")
+        #expect(Settings.shared.currentFlightAlerts.map { $0.identifier } == [tracked.identifier])
+    }
+
     // MARK: - Checklists
 
     @Test func testChecklistHasTheLevelOfTheAlert() throws {

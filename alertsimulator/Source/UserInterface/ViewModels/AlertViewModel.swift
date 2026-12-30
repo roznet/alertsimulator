@@ -111,6 +111,8 @@ class AlertViewModel: ObservableObject {
         } else {
             self.notificationManager = AlertSimulatorApp.notificationManager
         }
+        // Before anything can save them: the system may start the app in the background, which saves
+        self.fromSettings()
         self.notificationManager.onOpen = { [weak self] tracked in
             self?.show(tracked.flightAlert)
         }
@@ -123,7 +125,7 @@ class AlertViewModel: ObservableObject {
         flightEnd?.cancel()
     }
 
-    func fromSettings() {
+    private func fromSettings() {
         // Version 1.3 could save 0, where it started
         let (duration, interval) = (Settings.shared.currentFlightDuration, Settings.shared.currentFlightInterval)
         self.duration = duration > 0 ? duration : 90 * 60

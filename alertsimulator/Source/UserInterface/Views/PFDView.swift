@@ -14,7 +14,7 @@ struct PFDView: View {
                 if let alert = alertViewModel.currentAlert, alert.level != .message {
                     CASWindow(message: alert.trimmedMessage, level: alert.level, flashing: !alertViewModel.acknowledged,
                               fontSize: full ? min(max(20, size.width * 0.031), 32) : 26)
-                        .frame(width: size.width * (full ? 0.29 : 0.64))
+                        .frame(width: full ? size.width * 0.29 : min(size.width * 0.64, 290))
                         .frame(maxWidth: .infinity, alignment: .trailing)
                         .offset(y: size.height * (size.height > 380 ? 0.46 : 0.2))
                 }

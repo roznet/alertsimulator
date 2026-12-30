@@ -7,7 +7,7 @@ have ended the app meanwhile, so **the launch path must be as reliable as the re
 
 ## Flow
 
-1. "Start Flight" asks for permission (the first time) and `NotificationManager.scheduleAll` replaces what was scheduled with one request
+1. "Start alerts" asks for permission (the first time) and `NotificationManager.scheduleAll` replaces what was scheduled with one request
    per alert. At most 60: iOS keeps 64 per app, and which ones it drops beyond that is disputed. Longer flights are refused before the start.
 2. A tap, an arrival with the app in front, or a missed alert gives a `TrackedAlert` to `onOpen`, set by `AlertViewModel`. One that comes
    before `onOpen` is set waits for it: that is a launch from a tap.

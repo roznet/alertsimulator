@@ -5,12 +5,12 @@
 ## Modules
 
 ### architecture
-The parts of the app, how a flight runs from start to end, what is saved, and what is dead code. Start here.
+The parts of the app, how a flight runs from start to end, and what is saved. Start here.
 Key exports: `AlertViewModel`, `Flight`, `AlertManager`, `Settings`
 → Full doc: architecture.md
 
 ### notifications
-How alerts are scheduled, delivered and opened today, what the app does in each state, and the known faults.
+How alerts are scheduled, delivered and opened, what the app does in each state, and the rules that keep it reliable.
 Key exports: `NotificationManager`, `UserNotificationCenter`, `TrackedAlert`
 → Full doc: notifications.md
 
@@ -20,10 +20,10 @@ Key exports: `FlightAlert`, `Checklist`, `KnowledgeQuestions`, `AlertsToSimulate
 → Full doc: alert-data.md
 
 ### cas-screen
-The aircraft display the main screen imitates, element by element, and the behaviour proposed. Read before touching `CASView`.
-Key exports: `CASView`, `CASMessage`
+The aircraft display the main screen imitates, element by element, its behaviour and layouts. Read before touching the views.
+Key exports: `PFDView`, `SoftkeyBar`, `AnswerPanel`, `PFDLayout`, `CASLevel`
 → Full doc: cas-screen.md
 
 ### modernization
-Review of the app (2026-12) and proposed plan: findings by severity, target design, phases, open decisions. Not built.
+Review of the app (2026-12) and proposed plan: findings by severity, target design, phases, open decisions, and what is done.
 → Full doc: modernization.md

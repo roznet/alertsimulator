@@ -1,6 +1,6 @@
 # Architecture
 
-> The parts of the app and how a flight runs. Describes the code as it is (version 1.3).
+> The parts of the app and how a flight runs. Describes the code as it is.
 
 ## Parts
 
@@ -16,19 +16,21 @@
 | `Aircraft` | A name; its alerts, checklists and questions are read from file **on every access** |
 | `Settings` | Static, property wrappers over UserDefaults |
 
-Views: `ContentView` stacks `AircraftView`, `FlightControlView`, `TimerPickerView`, `NotificationsView` and `CASView`
-in one screen, without scrolling. Checklist, answers and settings are sheets.
+Views: `ContentView` shows the display (`PFDView`) with the softkeys (`SoftkeyBar`) and, on request, the checklist or answers
+(`AnswerPanel`). See `cas-screen.md`. `TimerView` and `SettingsView` (Setup) are sheets.
 
 `NotificationManager` hands alerts to `AlertViewModel` through `onOpen`, and posts `notificationWereUpdated` when the scheduled ones
-change. `aircraftChanged` is posted too, but nobody listens.
+change.
+
+`AlertViewModel` loads the settings in its `init`, before anything can save them: the system may start the app in the background.
 
 ## A flight
 
 1. **Start:** duration and interval are checked and notification permission is requested. `Flight.computeAlerts`
    draws **all** alerts up front, one per interval, up to 40% of it early or late.
 2. All are saved to UserDefaults and scheduled as local notifications.
-3. **An alert is shown** in `CASView` when the user taps its notification, or with "Run One Now", which bypasses notifications.
-4. **End:** the clock, or "Stop Flight", cancels what is pending. Changing aircraft stops the flight without asking.
+3. **An alert is shown** when the user taps its notification (`notifications.md`), or with "Alert now", which bypasses notifications.
+4. **End:** the clock, or "Stop alerts", cancels what is pending. Changing aircraft in Setup stops it too, and says so.
 
 `Flight` supports a protected time at the start and the end, but it isn't
 set outside the tests (`modernization.md`, finding 3).
@@ -43,9 +45,3 @@ Otherwise an alert weighted by its priority's multiplier (`none` is 0, never dra
 
 UserDefaults only: aircraft, current flight with its alerts, drawing parameters, data
 version and last update check. There is **no history**: once an alert is cleared, nothing records it was given.
-
-## Dead code
-
-`PrimaryFlightDisplayView`, `AltitudeView`, `AltitudeTapeView`, `AirspeedTapeView`, `AirplaneAttitude` (an attitude
-display never connected), `CASViewModel`, `ValidationAlert` (the modifier is used),
-`AlertSimulatorApp.worker`, `aircraftChanged`.

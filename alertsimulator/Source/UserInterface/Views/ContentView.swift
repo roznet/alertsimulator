@@ -54,9 +54,6 @@ struct ContentView: View {
         .sheet(isPresented: $showingSetup) {
             SettingsView(alertViewModel: alertViewModel)
         }
-        .onAppear {
-            alertViewModel.fromSettings()
-        }
         .onChange(of: scenePhase, initial: true) { _, phase in
             switch phase {
             case .active: alertViewModel.becameActive()

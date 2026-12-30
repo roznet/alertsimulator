@@ -35,6 +35,7 @@ private let folder = ProcessInfo.processInfo.environment["SCREENSHOTS"]
 
     private func model(_ message: String? = nil, _ category: FlightAlert.Category = .emergency) throws -> AlertViewModel {
         let model = AlertViewModel(notificationManager: NotificationManager(center: MockNotificationCenter()))
+        model.selectedAircraftName = "S22TG6"
         if let message {
             model.show(try #require(Aircraft(aircraftName: "S22TG6").alerts.first { $0.trimmedMessage == message && $0.category == category }))
         }
@@ -70,7 +71,8 @@ private let folder = ProcessInfo.processInfo.environment["SCREENSHOTS"]
         try await save(ContentView(alertViewModel: questions), "\(name)-8-questions", size: size)
 
         let setup = try model()
-        setup.fromSettings()
+        setup.selectedIntervalMinutes = 15
+        setup.durationMinutes = 90
         try await save(TimerView(alertViewModel: setup).preferredColorScheme(.dark), "sheet-timer", size: CGSize(width: 600, height: 700))
         try await save(SettingsView(alertViewModel: setup).preferredColorScheme(.dark), "sheet-setup", size: CGSize(width: 600, height: 900))
     }

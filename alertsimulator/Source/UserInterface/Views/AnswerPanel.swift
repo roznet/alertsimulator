@@ -129,6 +129,7 @@ private struct ChecklistLineView: View {
         }
         .font(.title3)
         .fontWidth(.condensed)
+        .padding(.vertical, 8)
         .frame(minHeight: 48)
     }
 }
