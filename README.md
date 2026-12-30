@@ -1,75 +1,25 @@
 # Alert Simulator
 
-An iOS application designed to simulate random in-cockpit alerts for flight training purposes. This tool helps pilots familiarize themselves with handling various alert scenarios in a controlled environment.
+An iPad and iPhone app that sends a pilot random cockpit alerts in flight, to practise the response.
 
-## Features
+Start the timer, go back to your usual app, and once in a while a notification comes. Tap it, and the alert is there on a screen
+that looks like the aircraft's display. Find the checklist, think through the decision, locate the controls. Then open the
+checklist in the app to compare.
 
-- Simulates realistic cockpit alerts and warnings
-- Customizable timer-based alert generation
+- Alerts for SR22T G6 and G7, SF50, E1000GX and Phenom 300E; checklists for the SR22T G6
+- Knowledge questions for the SR22T G6 and SF50
+- "Alert now" for one straight away
 
-## Project Structure
+For training only. Always use the approved checklists and manuals of your aircraft.
 
-```
-alertsimulator/
-├── Source/
-│   ├── App/           # Application configuration and settings
-│   ├── Model/         # Core business logic and data models
-│   └── UserInterface/ # UI components and ViewModels
-│       ├── ViewModels/
-│       └── Views/
-├── data/              # Static data and resources
-├── alertsimulatorTests/
-└── alertsimulatorUITests/
-```
+## Build
 
-## Key Components
+Needs Xcode 26 and iOS 18 or later. Open `alertsimulator.xcodeproj` and run the `alertsimulator` scheme. Tests: Product > Test, or see
+`CLAUDE.md` for the command line. CI runs them on every push.
 
-### Models
-- `SimulatedAlert`: Defines the structure and behavior of simulated cockpit alerts
-- `Flight`: Handles flight-related operations and state management
-- `NotificationManager`: Manages the delivery and lifecycle of alert notifications
+## More
 
-### Views
-- `ContentView`: Main application view coordinator
-- `FlightControlView`: Interface for flight control operations
-- `TimerPickerView`: Controls for alert timing configuration
-- `NotificationsView`: Displays active and historical alerts
+- `designs/INDEX.md`: how it works
+- `data/README.md`: how to add alerts
 
-## Requirements
-
-- iOS 15.0+
-- Xcode 13.0+
-- Swift 5.5+
-
-## Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/alertsimulator.git
-```
-
-2. Open the project in Xcode:
-```bash
-cd alertsimulator
-open alertsimulator.xcodeproj
-```
-
-3. Build and run the application using Xcode's simulator or a physical device.
-
-## Usage
-
-1. Launch the application
-2. Configure alert timing preferences
-3. Start the simulation
-4. Respond to alerts as they appear
-5. Review performance and alert history
-
-## Testing
-
-The project includes both unit tests (`alertsimulatorTests`) and UI tests (`alertsimulatorUITests`) to ensure reliability and functionality.
-
-To run the tests:
-1. Open the project in Xcode
-2. Select Product > Test (⌘U)
-
-
+MIT license, see `LICENSE`.

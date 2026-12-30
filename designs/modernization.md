@@ -1,7 +1,7 @@
 # Modernization: review and plan
 
 > Review of version 1.3 and a proposed plan. **Status (2026-12-30): phases 0 to 3 built,
-> to be checked on an iPad. Left: finding 3 (quiet time), part of 14 and 17, 18, own sounds, "Repeat in 5 min", pause, the READMEs, and
+> to be checked on an iPad. Left: finding 3 (quiet time), part of 14 and 17, 18, own sounds, "Repeat in 5 min", pause, `data/CHECKLIST_README.md`, and
 > phases 4 (history) and 5 (more checklists).**
 
 **Method:** all the Swift code, data and tools were read, and the data findings computed by script. The app wasn't run (no Xcode

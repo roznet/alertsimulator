@@ -8,7 +8,7 @@ front and this app in the background**. A notification comes; tapping it opens t
 CAS. iPad comes first, in portrait and landscape; iPhone must work too. The pilot then goes through the motions: find the checklist, think through the decision, locate every
 knob and switch it would need. The app supplies the alert; the pilot does the work, in the aircraft.
 
-Start with `designs/INDEX.md`. `README.md` is out of date where it disagrees with this file.
+Start with `designs/INDEX.md`.
 
 ## Layout
 
