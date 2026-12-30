@@ -38,7 +38,6 @@ struct Settings {
         case current_flight_interval = "current_flight_interval"
         case current_flight_duration = "current_flight_duration"
         case current_flight_alert_times = "current_flight_alert_times"
-        case current_tracked_notifications = "current_tracked_notifications"
         case current_aircraft_name = "current_aircraft_name"
         case alerts_data_version = "alerts_data_version"
         case alerts_data_url = "alerts_data_url"
@@ -64,9 +63,6 @@ struct Settings {
     
     @CodableStorage(key: Key.current_flight_alert_times, defaultValue: [])
     var currentFlightAlerts : [TrackedAlert]
-    
-    @CodableStorage(key: Key.current_tracked_notifications, defaultValue: [:])
-    var currentTrackedNotifications : [String:TrackedAlert]
     
     @UserStorage(key: Key.current_aircraft_name, defaultValue: Aircraft.defaultValue.aircraftName)
     var currentAircraftName : String

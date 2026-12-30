@@ -19,19 +19,19 @@
 Views: `ContentView` stacks `AircraftView`, `FlightControlView`, `TimerPickerView`, `NotificationsView` and `CASView`
 in one screen, without scrolling. Checklist, answers and settings are sheets.
 
-Parts talk through `AlertViewModel` and three `NotificationCenter` names: `didReceiveSimulatedAlert` (show this
-alert), `notificationWereUpdated` (count pending ones again) and `aircraftChanged` (nobody listens).
+`NotificationManager` hands alerts to `AlertViewModel` through `onOpen`, and posts `notificationWereUpdated` when the scheduled ones
+change. `aircraftChanged` is posted too, but nobody listens.
 
 ## A flight
 
 1. **Start:** duration and interval are checked and notification permission is requested. `Flight.computeAlerts`
-   draws **all** alerts up front, one per interval; the first comes one interval after the start.
+   draws **all** alerts up front, one per interval, up to 40% of it early or late.
 2. All are saved to UserDefaults and scheduled as local notifications.
 3. **An alert is shown** in `CASView` when the user taps its notification, or with "Run One Now", which bypasses notifications.
-4. **End:** a `Timer`, or "Stop Flight", cancels what is pending. Changing aircraft stops the flight without asking.
+4. **End:** the clock, or "Stop Flight", cancels what is pending. Changing aircraft stops the flight without asking.
 
-`Flight` supports a protected time at the start and the end, and `AlertParameters` a random offset. Neither is
-set outside the tests (`modernization.md`, findings 2 and 3).
+`Flight` supports a protected time at the start and the end, but it isn't
+set outside the tests (`modernization.md`, finding 3).
 
 ## Drawing
 
@@ -41,11 +41,11 @@ Otherwise an alert weighted by its priority's multiplier (`none` is 0, never dra
 
 ## What is saved
 
-UserDefaults only: aircraft, current flight with its alerts, tracked notifications, drawing parameters, data
+UserDefaults only: aircraft, current flight with its alerts, drawing parameters, data
 version and last update check. There is **no history**: once an alert is cleared, nothing records it was given.
 
 ## Dead code
 
 `PrimaryFlightDisplayView`, `AltitudeView`, `AltitudeTapeView`, `AirspeedTapeView`, `AirplaneAttitude` (an attitude
-display never connected), `CASViewModel`, `ValidationAlert` (the modifier is used), `getPendingNotificationsOLD`,
-`AlertSimulatorApp.worker`, `aircraftChanged`, the remote notification handler, and the push and macOS sandbox entitlements.
+display never connected), `CASViewModel`, `ValidationAlert` (the modifier is used),
+`AlertSimulatorApp.worker`, `aircraftChanged`.

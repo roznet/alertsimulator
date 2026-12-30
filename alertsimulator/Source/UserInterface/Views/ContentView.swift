@@ -29,6 +29,7 @@ import OSLog
 
 struct ContentView: View {
     @StateObject var alertViewModel: AlertViewModel = .init()
+    @Environment(\.scenePhase) private var scenePhase
     
     var body: some View {
         VStack {
@@ -56,6 +57,13 @@ struct ContentView: View {
         }
         .onAppear(){
             self.alertViewModel.fromSettings()
+        }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            switch phase {
+            case .active: self.alertViewModel.becameActive()
+            case .background: self.alertViewModel.enteredBackground()
+            default: break
+            }
         }
         .onDisappear {
             self.alertViewModel.toSettings()

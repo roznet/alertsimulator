@@ -23,4 +23,12 @@ struct AlertParameters : Hashable, Codable {
         self.lowPriorityMultiplier = lowPriorityMultiplier
         self.randomOffsetRange = randomOffsetRange
     }
-} 
+
+    /// Random times around each interval, so that alerts are a surprise. Below half the interval, two alerts can't
+    /// come together or swap.
+    func withRandomTimes(interval: TimeInterval) -> AlertParameters {
+        var parameters = self
+        parameters.randomOffsetRange = interval * 0.4
+        return parameters
+    }
+}

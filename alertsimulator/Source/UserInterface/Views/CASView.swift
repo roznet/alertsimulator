@@ -203,9 +203,7 @@ struct CASView: View {
         }
         .background(Color.brown)
         .sheet(isPresented: $showingChecklist) {
-            if !casMessage.message.isEmpty {
-                ChecklistView(alertMessage: casMessage.message, alertViewModel: self.alertViewModel)
-            }
+            ChecklistView(alertMessage: casMessage.message, checklists: alertViewModel.checklists)
         }
         .sheet(isPresented: $showingKnowledgeQuestions) {
             let answers = alertViewModel.findAnswers(for: casMessage.submessage)

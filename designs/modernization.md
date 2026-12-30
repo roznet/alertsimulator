@@ -1,6 +1,7 @@
 # Modernization: review and plan
 
-> Review of version 1.3 and a proposed plan. **Status: phase 0 started (2026-12-30): CI, tests and data check.**
+> Review of version 1.3 and a proposed plan. **Status (2026-12-30): CI, tests and data check in place
+> (phase 0, dead code still there). Findings 1, 2 and 4 to 8 fixed, to be checked on a device. Own sounds and "Repeat in 5 min" not done.**
 
 **Method:** all the Swift code, data and tools were read, and the data findings computed by script. The app wasn't run (no Xcode
 in the cloud), so faults of behaviour are read from the code and need a check on a device.
@@ -20,6 +21,8 @@ one screen. Don't start with the looks: a better looking app that opens the wron
 | What to improve most | The likeness to the CAS, full screen, and an alert that comes as a surprise |
 
 ## 2. Findings
+
+As found in version 1.3. The status above says which are fixed.
 
 ### Affects the training
 

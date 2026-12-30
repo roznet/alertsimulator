@@ -28,8 +28,9 @@ Alerts with priority `none` are never drawn; today these are exactly those with 
 
 ## Matching an alert to its checklist
 
-`AlertViewModel.findChecklist(for:)` takes the **first** checklist whose `alert` equals the message. It ignores the
-category, and abnormal checklists come first in the file. Of the 48 S22TG6 CAS alerts that can be drawn:
+`Aircraft.checklists(for:)` gives those with the same message, spaces trimmed, **and** the same level: emergency for a warning, abnormal
+for a caution. When several are left the pilot chooses. Version 1.3 ignored the level and took the first; for the 48 S22TG6 CAS alerts
+that can be drawn, that gave:
 
 | Result | Alerts |
 |---|---|
@@ -42,11 +43,13 @@ The steps differ for all of the wrong ones except `BRAKE TEMP`. Example: `OIL PR
 (reduce power, land as soon as possible, prepare for engine failure), but the checklist that opens is low idle pressure ("land
 as soon as practicable"). `M BUS 1` as a warning is high voltage, but the low voltage checklist opens.
 
-The checklist also has procedures for situations (engine failure, cabin fire, wing fire), but `hasChecklist` only
-accepts CAS alerts, so they are never offered.
+Now none are wrong, 6 offer a choice and 10 have none (`known_checklist_gaps.json`).
 
-The fix is an explicit link (an optional list of checklist ids per alert) checked by a script. Until then: match on
-section and trimmed message, and let the user choose when several are left.
+The checklist also has procedures for situations (engine failure, cabin fire, wing fire), but only CAS alerts are matched, so
+they are never offered.
+
+Later: an explicit link per alert (an optional list of checklist ids), approved by a pilot. It would settle `ANTI ICE PRESS`, whose
+description says which one, and allow situations.
 
 ## Text to clean
 
@@ -60,7 +63,7 @@ version is newer, saves it in Documents. At launch the newer of that file and th
 
 - Decoding is all or nothing: an unknown enum value or missing field rejects the file. That protects old apps,
   and means they stop getting updates.
-- The list is replaced from a network thread, and the list of aircraft isn't refreshed until relaunch.
+- The list of aircraft isn't refreshed until relaunch.
 - `versionToDate` sets no fixed locale, so parsing can fail with some region and calendar settings.
 - Checklists and questions are only updated with the app. How the file gets to the server isn't in this repo.
 

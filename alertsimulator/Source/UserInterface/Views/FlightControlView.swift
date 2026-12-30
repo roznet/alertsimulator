@@ -102,7 +102,8 @@ struct FlightControlView: View {
     
     // MARK: - Actions
     private func startAlerts() {
-        alertViewModel.validateFlightParameters { errors in
+        Task {
+            let errors = await alertViewModel.validateFlightParameters()
             self.validationErrors = errors
             if errors.isEmpty {
                 self.alertViewModel.startFlight()

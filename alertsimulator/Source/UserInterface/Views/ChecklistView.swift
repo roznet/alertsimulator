@@ -1,90 +1,59 @@
 import SwiftUI
-import Foundation
 
-// Improved version that uses checklists
+/// The checklist of an alert, or the choice when several could apply
 struct ChecklistView: View {
     let alertMessage: String
+    let checklists: [Checklist]
     @Environment(\.dismiss) private var dismiss
-    @State private var isLoading = true
-    @State private var title: String = ""
-    @State private var steps: [ChecklistItem] = []
-    @ObservedObject var alertViewModel: AlertViewModel
-    
+
     var body: some View {
-        VStack {
-            HStack {
-                Text("Checklist")
-                    .font(.headline)
-                    .padding()
-                
-                Spacer()
-                
-                Button(action: {
-                    dismiss()
-                }) {
-                    Image(systemName: "xmark.circle.fill")
-                        .foregroundColor(.gray)
-                        .font(.title2)
-                }
-                .padding()
-            }
-            
-            if isLoading {
-                ProgressView()
-                    .padding()
-            } else if !steps.isEmpty {
-                VStack(alignment: .leading, spacing: 16) {
-                    Text(title)
-                        .font(.title)
-                        .padding(.horizontal)
-                    
-                    Text(alertMessage)
-                        .font(.title2)
-                        .foregroundColor(.yellow)
-                        .padding(.horizontal)
-                    
-                    Divider()
-                    
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 12) {
-                            ForEach(steps) { step in
-                                ChecklistStepView(step: step)
-                            }
+        NavigationStack {
+            Group {
+                if checklists.count == 1 {
+                    ChecklistStepsView(alertMessage: alertMessage, checklist: checklists[0])
+                } else {
+                    List(checklists) { checklist in
+                        NavigationLink(checklist.title) {
+                            ChecklistStepsView(alertMessage: alertMessage, checklist: checklist)
                         }
-                        .padding()
                     }
+                    .navigationTitle("Which checklist?")
                 }
-            } else {
-                VStack {
-                    Image(systemName: "exclamationmark.triangle")
-                        .font(.largeTitle)
-                        .foregroundColor(.yellow)
-                        .padding()
-                    
-                    Text("No checklist available for this alert")
-                        .font(.headline)
-                    
-                    Text("Alert: \(alertMessage)")
-                        .font(.subheadline)
-                        .foregroundColor(.gray)
-                        .padding()
-                }
-                .padding()
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-        }
-        .onAppear {
-            loadChecklist()
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") { dismiss() }
+                }
+            }
         }
     }
-    
-    private func loadChecklist() {
-        // Find the matching checklist using the view model
-        if let checklist = alertViewModel.findChecklist(for: alertMessage) {
-            title = checklist.title
-            steps = checklist.steps
+}
+
+private struct ChecklistStepsView: View {
+    let alertMessage: String
+    let checklist: Checklist
+
+    private var isWarning: Bool { checklist.section == "EMERGENCY" }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(checklist.title)
+                    .font(.title)
+                Text("\(isWarning ? "WARNING" : "CAUTION"): \(alertMessage)")
+                    .font(.title3.bold())
+                    .foregroundStyle(isWarning ? .red : .orange)
+                Divider()
+                ForEach(checklist.steps) { step in
+                    ChecklistStepView(step: step)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
         }
-        isLoading = false
+        .navigationTitle("Checklist")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

@@ -1,49 +1,44 @@
 # Notifications
 
-> How an alert reaches the pilot. Describes the code as it is (version 1.3), then its known faults.
+> How an alert reaches the pilot, and what must stay true
+
+The usual way in: an iPad with ForeFlight in front and this app behind. A banner comes, a tap opens the app on the alert. iPadOS may
+have ended the app meanwhile, so **the launch path must be as reliable as the resume path**.
 
 ## Flow
 
-- Permission (alert, sound, badge) is requested at launch when `NotificationManager` is created, before the user
-  knows why, and again for every alert scheduled (`scheduleNext`), where it acts as a check.
-- `scheduleAll` cancels everything, then adds one request per alert with a time interval trigger.
-- The request holds only an identifier. The alert is found through `trackedNotifications`, a dictionary saved
-  to UserDefaults and reloaded at launch.
-- Content: title `"\(category) \(alertType)"` ("emergency cas"), body `message`, default sound. No subtitle,
-  category, actions, thread, interruption level or user info.
+1. "Start Flight" asks for permission (the first time) and `NotificationManager.scheduleAll` replaces what was scheduled with one request
+   per alert. At most 60: iOS keeps 64 per app, and which ones it drops beyond that is disputed. Longer flights are refused before the start.
+2. A tap, an arrival with the app in front, or a missed alert gives a `TrackedAlert` to `onOpen`, set by `AlertViewModel`. One that comes
+   before `onOpen` is set waits for it: that is a launch from a tap.
 
-## What happens to an alert
-
-| App state | What the user sees |
+| App state | What happens |
 |---|---|
-| Background or locked | Banner with the default sound. Tapping it opens the app on the alert |
-| Same, but the app is opened from its icon | The alert is **not** shown: delivered notifications are never read |
-| In front | Banner over the app. `CASView` **keeps the old alert** until the banner is tapped (`willPresent` only sets presentation options) |
-| A Focus is on | Silenced, unless the user allowed the app |
+| Behind, locked or ended | Banner. A tap shows the alert |
+| Same, then opened from its icon | `showMissed` shows the last alert that came and removes the others |
+| In front | The alert is shown at once, with the sound and no banner |
 
-The first row is how the owner uses it: ForeFlight in front on an iPad, this app behind. When iPadOS has ended the app
-in the meantime, the tap launches it, so the launch path must be as reliable as the resume path.
+## Content
 
-By default a banner leaves after a few seconds. The app can't change that; the user can, in the iPad's Settings, Notifications, Alert
-Simulator, Banner Style: Persistent. Worth a hint in the app's setup.
+Title the message, subtitle `WARNING`, `CAUTION` or `ADVISORY`, body the description. The subtitle matters: the other two can be the same
+for a caution and a warning. Situations have no level.
 
-## Known faults
+**The whole alert is in `userInfo`**, so opening it depends on nothing the app remembers. Notifications scheduled by 1.3 have only an
+identifier: they are looked up in the saved flight. That can go once 1.3 is a memory.
 
-Read from the code, not reproduced on a device, unless noted. Numbers refer to `modernization.md`.
+Interruption level is Time Sensitive, to get through Focus; it needs the entitlement, and the user can turn it off. It doesn't override the
+silent switch. A banner leaves after a few seconds unless the user sets Banner Style to Persistent in the iPad's Settings.
 
-- **The flight may never end by itself (5).** `validateFlightParameters` calls back from `requestAuthorization`,
-  which can be on a background thread. `startFlight` then creates its `Timer` on that thread's run loop, which
-  nobody runs. UI state is changed there too.
-- **After a relaunch the timer restarts from zero (5):** it uses the full duration, not the time left.
-- **A tap that launches the app can be lost (6).** `fromSettings` fills the dictionary in a callback; if
-  `didReceive` comes first, the identifier is unknown and only a log line remains.
-- **Data race (6).** `trackedNotifications` is changed from callbacks and from the main thread without protection.
-- **More than 64 alerts (7).** iOS keeps 64 pending requests per app. A 2 h flight at 1 min makes 119, a 10 h one
-  at 9 min makes 66. Which are dropped is disputed (soonest kept, or last added kept), so never go over.
-- **The body leaves out `submessage` (4)**, often the only thing that tells two alerts with the same message apart.
-- **The app shows when the next alert comes (2)** (`NotificationsView`).
+## Rules
+
+- `NotificationManager` must be created before launch ends (`AppDelegate`): it sets the delegate, or a launching tap is lost.
+- Everything is on the main actor. The delegate methods can be called on any thread and hop first.
+- A missed alert never replaces one the user tapped (`openedByTap`, reset in the background).
+- Stopping while scheduling is under way must leave nothing scheduled (`schedule` counter).
+- The flight ends by the clock: `becameActive` checks it, the timer only serves while the app runs.
 
 ## Tests
 
-`MockNotificationCenter` stands in for the system. Taps are tested through `handleTap(identifier:)`, because a
-`UNNotificationResponse` can't be created in a test. Nothing covers a relaunch or the foreground.
+`MockNotificationCenter` stands in for the system. `opened`, `arrived` and `showMissed` take requests, because a `UNNotificationResponse`
+can't be created in a test. **Not covered, needs a device:** the delegate calls themselves, a real launch from a tap, Focus, and the order in which
+iPadOS reports a tap and the app becoming active.

@@ -95,47 +95,6 @@ struct alertsimulatorTests {
         }
     }
     
-    @Test func testChecklistAlertMatching() async throws {
-        
-        // Get SR22TG6 aircraft
-        let aircrafts = FlightAlert.aircrafts
-        let found = aircrafts.first { $0.aircraftName == "S22TG6" }
-        #expect(found != nil)
-        if let sr22tg6 = found {
-            
-            // Load checklists
-            let checklists = try Checklist.load(for: sr22tg6)
-            #expect(checklists.count > 0)
-            
-            // Go through all alerts for SR22TG6
-            for alert in sr22tg6.alerts {
-                if alert.alertType == .cas,
-                   let alertMessage = alert.message {
-                    // Find matching checklist
-                    let matchingChecklists = checklists.filter { checklist in
-                        checklist.alert == alertMessage
-                    }
-                    
-                    // Only validate alert matching for EMERGENCY and ABNORMAL checklists
-                    let emergencyAbnormalChecklists = matchingChecklists.filter { checklist in
-                        checklist.section == "EMERGENCY" || checklist.section == "ABNORMAL"
-                    }
-                    
-                    // If we found any emergency/abnormal checklists, verify they match
-                    if !emergencyAbnormalChecklists.isEmpty {
-                        // Log the results for debugging
-                        if matchingChecklists.isEmpty {
-                            print("No matching checklist found for alert: \(alertMessage)")
-                        }
-                        
-                        // Verify we found at least one matching checklist
-                        #expect(matchingChecklists.count > 0, "No matching checklist found for alert: \(alertMessage)")
-                    }
-                }
-            }
-        }
-    }
-    
     @Test func testKnowledgeFunctionality() async throws {
         // Test loading a quiz
         let quiz = try KnowledgeQuestions.load(forAircraft: "SF50")

@@ -40,11 +40,13 @@ class AlertViewModel: ObservableObject {
     @Published var selectedDurationMinutes: Int = 0
     @Published var selectedIntervalMinutes: Int = 0
     
-    @Published var nextAlertTime : Date = Date()
     @Published var hasPendingNotification : Int = 0
     
     @Published var casMessage : CASMessage = CASMessage()
-    @Published var hasChecklist : Bool = false
+    private(set) var currentAlert : FlightAlert?
+    /// Those of the alert on screen. Several when the app can't know which one applies.
+    @Published private(set) var checklists : [Checklist] = []
+    var hasChecklist : Bool { !checklists.isEmpty }
     
     @Published var selectedAircraftName : String = FlightAlert.aircrafts.first?.aircraftName ?? "undefined"
     @Published var numberOfAlertForAircraft : Int = 0
@@ -77,7 +79,7 @@ class AlertViewModel: ObservableObject {
     
     var flight : Flight = Flight()
     var alertManager : AlertManager = AlertManager()
-    var notificationManager : NotificationManager = AlertSimulatorApp.notificationManager
+    let notificationManager : NotificationManager
     
     private let intervalStep : Int = 1
     private let minuteStep : Int = 1
@@ -102,39 +104,37 @@ class AlertViewModel: ObservableObject {
         return String(format: "%02d m", selectedIntervalMinutes)
     }
 
-    private var flightEndTimer: Timer?
+    private var flightEnd: Task<Void, Never>?
+
+    /// Stops the flight at its end time, while the app runs. `becameActive` does it otherwise.
     private func startTimer(){
-        // Set up timer to automatically stop flight at end time
-        flightEndTimer?.invalidate() // Clear any existing timer
-        flightEndTimer = Timer.scheduledTimer(withTimeInterval: self.duration, repeats: false) { [weak self] _ in
-            DispatchQueue.main.async {
-                self?.stopFlight()
-            }
+        flightEnd?.cancel()
+        let remaining = max(0, self.flight.end.timeIntervalSinceNow)
+        flightEnd = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(remaining))
+            guard !Task.isCancelled else { return }
+            self?.stopFlight()
         }
     }
 
-    init() {
-        if let last = self.notificationManager.lastNotification {
-            self.casMessage = last.flightAlert.casMessage
-            self.hasChecklist = last.flightAlert.hasChecklist(in: self.aircraft)
+    init(notificationManager: NotificationManager? = nil) {
+        if let notificationManager {
+            self.notificationManager = notificationManager
+        } else {
+            self.notificationManager = AlertSimulatorApp.notificationManager
         }
-        NotificationCenter.default.addObserver(forName: .didReceiveSimulatedAlert, object: nil, queue: nil){ notification in
-            if let simulatedAlert = notification.object as? FlightAlert{
-                Logger.app.info("Processing \(simulatedAlert)")
-                DispatchQueue.main.async {
-                    self.casMessage = simulatedAlert.casMessage
-                    self.hasChecklist = simulatedAlert.hasChecklist(in: self.aircraft)
-                }
-            }
+        self.notificationManager.onOpen = { [weak self] tracked in
+            self?.show(tracked.flightAlert)
         }
         
         // Check for alert data updates
         FlightAlert.checkForUpdates()
     }
+
     deinit {
-        NotificationCenter.default.removeObserver(self)
-        flightEndTimer?.invalidate()
+        flightEnd?.cancel()
     }
+
     func fromSettings() {
         self.duration = Settings.shared.currentFlightDuration
         self.interval = Settings.shared.currentFlightInterval
@@ -148,12 +148,39 @@ class AlertViewModel: ObservableObject {
                            start: Settings.shared.currentFlightStart,
                            end: Settings.shared.currentFlightEnd,
                            flightAlerts: Settings.shared.currentFlightAlerts)
-        self.notificationManager.fromSettings()
         Logger.app.info("Settings loaded")
         self.flightIsRunning = self.flight.isRunning()
         if self.flightIsRunning {
             self.startTimer()
         }
+    }
+
+    // MARK: - App state
+
+    func becameActive() {
+        // The timer doesn't run in the background
+        if self.flightIsRunning && !self.flight.isRunning() {
+            self.stopFlight()
+        }
+        Task {
+            await self.notificationManager.showMissed()
+            await self.countPending()
+        }
+    }
+
+    func enteredBackground() {
+        self.notificationManager.enteredBackground()
+    }
+
+    func show(_ alert: FlightAlert) {
+        self.currentAlert = alert
+        self.casMessage = alert.casMessage
+        self.checklists = self.alertAircraft.checklists(for: alert)
+    }
+
+    /// The alert says which aircraft it is for: the one selected may not be loaded yet, or have changed
+    private var alertAircraft : Aircraft {
+        return self.currentAlert?.aircraft ?? self.aircraft
     }
     
     
@@ -171,7 +198,6 @@ class AlertViewModel: ObservableObject {
         Settings.shared.currentFlightEnd = self.flight.end
         Settings.shared.currentFlightAlerts = self.flight.flightAlerts
         Settings.shared.currentAircraftName = self.selectedAircraftName
-        self.notificationManager.toSettings()
         Logger.app.info("Settings updated")
     }
     
@@ -180,6 +206,7 @@ class AlertViewModel: ObservableObject {
         case durationZero = "Flight duration must be greater than 0"
         case intervalZero = "Alert interval must be greater than 0"
         case intervalGreaterThanDuration = "Alert interval must be less than flight duration"
+        case tooManyAlerts = "Too many alerts for one flight. Choose a longer interval or a shorter flight"
         case notificationsNotAuthorized = "Notifications should be enabled to simulate flight alert in the background. Tap open Settings to enable, or cancel to simulate a single flight alert now"
     }
     
@@ -189,8 +216,8 @@ class AlertViewModel: ObservableObject {
         }
     }
     
-    // Add validation function
-    func validateFlightParameters(completion: @escaping ([FlightValidationError]) -> Void) {
+    /// Asks for the permission to notify the first time
+    func validateFlightParameters() async -> [FlightValidationError] {
         var errors: [FlightValidationError] = []
         
         if duration <= 0 {
@@ -205,13 +232,14 @@ class AlertViewModel: ObservableObject {
             errors.append(.intervalGreaterThanDuration)
         }
         
-        // Check and request notification authorization if needed
-        notificationManager.checkAuthorization { authorized in
-            if !authorized {
-                errors.append(.notificationsNotAuthorized)
-            }
-            completion(errors)
+        if interval > 0 && duration / interval - 1 > Double(NotificationManager.maximumAlerts) {
+            errors.append(.tooManyAlerts)
         }
+        
+        if await !notificationManager.requestAuthorization() {
+            errors.append(.notificationsNotAuthorized)
+        }
+        return errors
     }
     
     func startFlight() {
@@ -222,76 +250,40 @@ class AlertViewModel: ObservableObject {
                            duration: self.duration, 
                            interval: self.interval)
         // Start the flight
-        self.flight.start(alertParameters: Settings.shared.alertParameters)
+        self.flight.start(alertParameters: Settings.shared.alertParameters.withRandomTimes(interval: self.interval))
         self.toSettings()
+        self.flightIsRunning = self.flight.isRunning()
         self.startTimer()
-        self.notificationManager.scheduleAll(for: self.flight)
-        DispatchQueue.main.async {
-            self.flightIsRunning = self.flight.isRunning()
-        }
+        let flight = self.flight
+        Task { await self.notificationManager.scheduleAll(for: flight) }
     }
     func stopFlight() {
         self.notificationManager.cancelAll()
         flight.stop()
         self.flightIsRunning = self.flight.isRunning()
-        flightEndTimer?.invalidate()
-        flightEndTimer = nil
+        flightEnd?.cancel()
+        flightEnd = nil
         self.toSettings()
     }
     
     func generateSingleAlert() {
         // Generate an immediate alert and update the CAS message directly
         let alert = self.flight.immediateAlert(alertParameters: Settings.shared.alertParameters)
-        // Post notification to update any observers
-        NotificationCenter.default.post(name: .didReceiveSimulatedAlert, object: alert.flightAlert)
+        self.show(alert.flightAlert)
     }
     
     func clearAlerts() {
         self.casMessage = CASMessage()
-        self.hasChecklist = false
-    }
-    
-    func findChecklist(for alertMessage: String) -> Checklist? {
-        return aircraft.checklists.first { $0.alert == alertMessage }
+        self.checklists = []
+        self.currentAlert = nil
     }
     
     func findAnswers(for questionsText: String) -> [String] {
-        return aircraft.knowledgeQuestions?.findAnswers(for: questionsText) ?? []
+        return alertAircraft.knowledgeQuestions?.findAnswers(for: questionsText) ?? []
     }
     
-    func checkNotifications() {
-        Task {
-            let notifications = await self.notificationManager.getPendingNotifications()
-            if notifications.isEmpty {
-                Logger.app.info("No notifications")
-                DispatchQueue.main.async {
-                    self.hasPendingNotification = 0
-                }
-            }
-            var next : TrackedAlert? = nil
-            var future : Int = 0
-            let now = Date()
-            for notification in notifications {
-                if notification.date < now {
-                    Logger.app.info("Past: \(notification.date): \(notification.flightAlert)")
-                    continue
-                }
-                Logger.app.info("at \(notification.date): \(notification.flightAlert)")
-                future += 1
-                if next == nil || notification.date < next!.date {
-                    Logger.app.info("New next: \(notification.date)")
-                    next = notification
-                }
-                Logger.app.info("\(notification.date): \(notification.flightAlert)")
-            }
-            Logger.app.info("Next: \(next?.date.formatted() ?? "none")")
-            DispatchQueue.main.async {
-                self.hasPendingNotification = future
-                if let next = next {
-                    self.nextAlertTime = next.date
-                }
-            }
-        }
+    func countPending() async {
+        self.hasPendingNotification = await self.notificationManager.pendingAlerts().count
     }
     
     func updateAircraft() {

@@ -30,37 +30,21 @@ import OSLog
 
 struct NotificationsView: View {
     @ObservedObject var alertViewModel: AlertViewModel
+
+    // How many, never when: alerts should be a surprise
     var body: some View {
-        HStack {
+        Group {
             if alertViewModel.hasPendingNotification > 0 {
-                VStack {
-                    Text("\(alertViewModel.hasPendingNotification) notifications pending")
-                    
-                    HStack {
-                        Text("Next after")
-                        Text(alertViewModel.nextAlertTime.formatted(date: .abbreviated, time: .standard))
-                    }
-                }
-            }else{
-                Text("No Pending Notification")
-            }
-            Button(action: {
-                self.alertViewModel.checkNotifications()
-                
-            }) {
-                Text( "Check Notifications")
+                Text("Alerts to come: \(alertViewModel.hasPendingNotification)")
+            } else {
+                Text("No alert scheduled")
             }
         }
-        .onAppear {
-            self.alertViewModel.checkNotifications()
-            NotificationCenter.default.addObserver(forName: .notificationWereUpdated, object: nil, queue: nil){ _ in
-                Task { @MainActor in
-                    self.alertViewModel.checkNotifications()
-                }
-            }
+        .task {
+            await alertViewModel.countPending()
         }
-        .onDisappear {
-            NotificationCenter.default.removeObserver(self)
+        .onReceive(NotificationCenter.default.publisher(for: .notificationWereUpdated)) { _ in
+            Task { await alertViewModel.countPending() }
         }
     }
 }
