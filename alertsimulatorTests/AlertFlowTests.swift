@@ -243,9 +243,9 @@ final class MockNotificationCenter: UserNotificationCenter {
         model.selectedAircraftName = "SF50"
         model.show(alert("OIL PRESS"))
         #expect(model.checklists.map { $0.title } == ["Oil Pressure Out of Range"])
-        #expect(model.casMessage.message == "OIL PRESS")
+        #expect(model.currentAlert == alert("OIL PRESS"))
         model.show(alert("OIL PRESS", aircraft: "SF50"))
-        #expect(!model.hasChecklist)
+        #expect(!model.hasAnswer)
     }
 
     // MARK: - Knowledge Question Integration Tests

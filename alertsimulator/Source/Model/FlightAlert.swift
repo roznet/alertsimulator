@@ -58,6 +58,9 @@ struct FlightAlert : Codable, CustomStringConvertible, Hashable {
         }
     }
     
+    /// Three questions of one section, drawn by `AlertManager`. Not in the data.
+    static let knowledgeQuestionUid = -2
+    
     let category : Category
     let action : Action
     let priority : Priority
@@ -122,22 +125,6 @@ struct FlightAlert : Codable, CustomStringConvertible, Hashable {
         }
     }
 
-    var fullMessage : String {
-        [trimmedMessage, trimmedSubmessage].filter { !$0.isEmpty }.joined(separator: " ")
-    }
-   
-    var casMessage : CASMessage {
-        if self.alertType == .cas {
-            return CASMessage(category: self.category, message: self.message == nil ? "Alert" : trimmedMessage, submessage: trimmedSubmessage)
-        }else if self.alertType == .memory {
-            return CASMessage(category: self.category, message: "MEMORY", submessage: self.fullMessage)
-        }else if !trimmedSubmessage.isEmpty {
-            return CASMessage(category: self.category, message: trimmedMessage, submessage: trimmedSubmessage)
-        }else{
-            return CASMessage(category: self.category, message: "", submessage: trimmedMessage)
-        }
-    }
-    
     var uniqueIdentifier: String {
         var vals : [String] = ["\(self.uid)", category.uniqueIdentifier, alertType.uniqueIdentifier]
         if let message = message {

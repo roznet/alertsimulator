@@ -28,7 +28,6 @@ import OSLog
 
 @main
 struct AlertSimulatorApp: App {
-    public static let worker = DispatchQueue(label: "net.ro-z.alertsimulator.worker")
     public static let notificationManager = NotificationManager()
     
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate: AppDelegate

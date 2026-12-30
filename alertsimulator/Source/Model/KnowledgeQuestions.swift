@@ -78,26 +78,15 @@ struct KnowledgeQuestions: Codable {
         return Array(questions)
     }
     
-    func findAnswers(for questionsText: String) -> [String] {
-        // Split the text into lines and extract questions
-        let lines = questionsText.components(separatedBy: .newlines)
-        let questions = lines.compactMap { line -> String? in
-            if line.hasPrefix("Q: ") {
-                return String(line.dropFirst(3))
-            }
-            return nil
-        }
-        
-        // Find answers for each question
-        return questions.compactMap { questionText -> String? in
-            // Search through all sections for a matching question
-            for section in sections.values {
-                if let matchingQuestion = section.questions.first(where: { $0.question == questionText }) {
-                    return matchingQuestion.answer
-                }
-            }
-            return nil
-        }
+    /// The questions in the text of an alert, which has them as "Q: ..." lines
+    static func questionTexts(in text: String) -> [String] {
+        text.components(separatedBy: .newlines).filter { $0.hasPrefix("Q: ") }.map { String($0.dropFirst(3)) }
+    }
+    
+    /// The questions asked in an alert, with their answers
+    func questions(askedIn text: String) -> [KnowledgeQuestion] {
+        let all = sections.values.flatMap { $0.questions }
+        return Self.questionTexts(in: text).compactMap { asked in all.first { $0.question == asked } }
     }
 }
 

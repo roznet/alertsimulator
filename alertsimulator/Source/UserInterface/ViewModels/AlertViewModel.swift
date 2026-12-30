@@ -29,10 +29,6 @@ import Foundation
 import SwiftUI
 import OSLog
 
-extension Notification.Name {
-    static let aircraftChanged = Notification.Name("aircraftChanged")
-}
-
 @MainActor
 class AlertViewModel: ObservableObject {
     @Published var flightIsRunning : Bool = false
@@ -42,16 +38,32 @@ class AlertViewModel: ObservableObject {
     
     @Published var hasPendingNotification : Int = 0
     
-    @Published var casMessage : CASMessage = CASMessage()
-    private(set) var currentAlert : FlightAlert?
+    /// The alert on the display. A new one takes the place of the one before.
+    @Published private(set) var currentAlert : FlightAlert?
+    @Published private(set) var alertCount = 0
+    /// Flashes, and the alerts key shows its level, until the pilot presses that key
+    @Published private(set) var acknowledged = true
+    @Published private(set) var alertsWindowOpen = false
+
+    // The answer, which the pilot asks for after finding their own
+    @Published var answerOpen = false
     /// Those of the alert on screen. Several when the app can't know which one applies.
     @Published private(set) var checklists : [Checklist] = []
-    var hasChecklist : Bool { !checklists.isEmpty }
+    /// The one shown: the only one, or the one chosen
+    @Published var checklist : Checklist?
+    @Published var doneSteps : Set<String> = []
+    @Published private(set) var questions : [KnowledgeQuestion] = []
+    var hasAnswer : Bool { !checklists.isEmpty || !questions.isEmpty }
     
     @Published var selectedAircraftName : String = FlightAlert.aircrafts.first?.aircraftName ?? "undefined"
-    @Published var numberOfAlertForAircraft : Int = 0
-    @Published var numberOfKnowledgeQuestionsForAircraft : Int = 0
     
+    var durationMinutes : Int {
+        get { selectedDurationHours * 60 + selectedDurationMinutes }
+        set {
+            selectedDurationHours = newValue / 60
+            selectedDurationMinutes = newValue % 60
+        }
+    }
     private var duration : TimeInterval {
         get {
             return TimeInterval( 3600.0 * Double(selectedDurationHours) + 60.0 * Double(selectedDurationMinutes))
@@ -78,32 +90,8 @@ class AlertViewModel: ObservableObject {
     }
     
     var flight : Flight = Flight()
-    var alertManager : AlertManager = AlertManager()
     let notificationManager : NotificationManager
     
-    private let intervalStep : Int = 1
-    private let minuteStep : Int = 1
-   
-    var hourChoices : [Int] {
-        Array(0..<10)
-    }
-    var minuteChoices : [Int] {
-        let numberOfMinute = 60 / self.minuteStep
-        return (0..<numberOfMinute).map { $0 * self.minuteStep }
-    }
-    var intervalChoices : [Int] {
-        let numberOfInterval = 60 / intervalStep
-        return (0..<numberOfInterval).map { $0 * intervalStep }
-    }
-    
-    var selectedDurationDescription : String {
-        return String(format: "%02d h %02d", selectedDurationHours, selectedDurationMinutes)
-    }
-    
-    var selectedIntervalDescription : String {
-        return String(format: "%02d m", selectedIntervalMinutes)
-    }
-
     private var flightEnd: Task<Void, Never>?
 
     /// Stops the flight at its end time, while the app runs. `becameActive` does it otherwise.
@@ -136,12 +124,12 @@ class AlertViewModel: ObservableObject {
     }
 
     func fromSettings() {
-        self.duration = Settings.shared.currentFlightDuration
-        self.interval = Settings.shared.currentFlightInterval
+        // Version 1.3 could save 0, where it started
+        let (duration, interval) = (Settings.shared.currentFlightDuration, Settings.shared.currentFlightInterval)
+        self.duration = duration > 0 ? duration : 90 * 60
+        self.interval = interval > 0 ? interval : 15 * 60
         
         self.selectedAircraftName = Settings.shared.currentAircraft.aircraftName
-        self.numberOfAlertForAircraft = self.aircraft.alerts.count
-        self.numberOfKnowledgeQuestionsForAircraft = self.aircraft.knowledgeQuestions?.knowledgeQuestionsCount ?? 0
         self.flight = Flight(aircraft: self.aircraft,
                            duration: duration, 
                            interval: interval, 
@@ -170,12 +158,29 @@ class AlertViewModel: ObservableObject {
 
     func enteredBackground() {
         self.notificationManager.enteredBackground()
+        self.toSettings()
     }
 
     func show(_ alert: FlightAlert) {
+        self.clearAlerts()
         self.currentAlert = alert
-        self.casMessage = alert.casMessage
+        self.acknowledged = false
         self.checklists = self.alertAircraft.checklists(for: alert)
+        self.checklist = self.checklists.count == 1 ? self.checklists.first : nil
+        if alert.isKnowledgeQuestion {
+            self.questions = self.alertAircraft.knowledgeQuestions?.questions(askedIn: alert.submessage ?? "") ?? []
+        }
+        self.alertCount += 1
+    }
+
+    /// Acknowledges a new alert and opens the Alerts window. Then opens and closes it.
+    func pressAlertsKey() {
+        if self.acknowledged {
+            self.alertsWindowOpen.toggle()
+        } else {
+            self.acknowledged = true
+            self.alertsWindowOpen = true
+        }
     }
 
     /// The alert says which aircraft it is for: the one selected may not be loaded yet, or have changed
@@ -183,13 +188,6 @@ class AlertViewModel: ObservableObject {
         return self.currentAlert?.aircraft ?? self.aircraft
     }
     
-    
-    func updateFromFlight() {
-        self.selectedAircraftName = self.flight.aircraft.aircraftName
-        self.duration = self.flight.duration
-        self.interval = self.flight.averageAlertInterval
-        self.flightIsRunning = self.flight.isRunning()
-    }
     
     func toSettings() {
         Settings.shared.currentFlightDuration = self.duration
@@ -207,7 +205,7 @@ class AlertViewModel: ObservableObject {
         case intervalZero = "Alert interval must be greater than 0"
         case intervalGreaterThanDuration = "Alert interval must be less than flight duration"
         case tooManyAlerts = "Too many alerts for one flight. Choose a longer interval or a shorter flight"
-        case notificationsNotAuthorized = "Notifications should be enabled to simulate flight alert in the background. Tap open Settings to enable, or cancel to simulate a single flight alert now"
+        case notificationsNotAuthorized = "Notifications are off for Alert Simulator. It needs them to send alerts while you use another app"
     }
     
     func openNotificationSettings() {
@@ -273,30 +271,29 @@ class AlertViewModel: ObservableObject {
     }
     
     func clearAlerts() {
-        self.casMessage = CASMessage()
-        self.checklists = []
         self.currentAlert = nil
-    }
-    
-    func findAnswers(for questionsText: String) -> [String] {
-        return alertAircraft.knowledgeQuestions?.findAnswers(for: questionsText) ?? []
+        self.acknowledged = true
+        self.alertsWindowOpen = false
+        self.answerOpen = false
+        self.checklists = []
+        self.checklist = nil
+        self.doneSteps = []
+        self.questions = []
     }
     
     func countPending() async {
         self.hasPendingNotification = await self.notificationManager.pendingAlerts().count
     }
     
+    /// Stops the flight: its alerts are for the aircraft before
     func updateAircraft() {
         // If aircraft change, make sure all current alerts are canceled
-        self.numberOfAlertForAircraft = self.aircraft.alerts.count
-        self.numberOfKnowledgeQuestionsForAircraft = self.aircraft.knowledgeQuestions?.knowledgeQuestionsCount ?? 0
         self.stopFlight()
         self.clearAlerts()
         self.toSettings()
        
         // need to create new flight with the new plane
         self.flight = Flight(aircraft: self.aircraft, duration: self.duration, interval: self.interval)
-        NotificationCenter.default.post(name: .aircraftChanged, object: nil)
     }
     
 }

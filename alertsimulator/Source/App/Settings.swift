@@ -55,10 +55,10 @@ struct Settings {
     @UserStorage(key: Key.current_flight_end, defaultValue: Date())
     var currentFlightEnd : Date
     
-    @UserStorage(key: Key.current_flight_interval, defaultValue: 0.0)
+    @UserStorage(key: Key.current_flight_interval, defaultValue: 15 * 60)
     var currentFlightInterval : TimeInterval
     
-    @UserStorage(key: Key.current_flight_duration, defaultValue: 0.0)
+    @UserStorage(key: Key.current_flight_duration, defaultValue: 90 * 60)
     var currentFlightDuration : TimeInterval
     
     @CodableStorage(key: Key.current_flight_alert_times, defaultValue: [])

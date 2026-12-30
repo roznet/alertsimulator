@@ -97,9 +97,9 @@ struct AlertManager {
             action: .review,
             alertType: .situation,
             message: "\(selectedSection) Knowledge Questions",
-            uid: -2,
+            uid: FlightAlert.knowledgeQuestionUid,
             submessage: submessage,
-            aircraftName: aircraft.aircraftName // Special UID for knowledge questions
+            aircraftName: aircraft.aircraftName
         )
     }
     
@@ -144,7 +144,7 @@ struct AlertManager {
         let next = self.nextAlert(alertParameters: alertParameters)
         
         // Only track regular alerts for repeat prevention
-        if next.uid != -2 { // Not a knowledge question
+        if !next.isKnowledgeQuestion {
             self.drawnAlerts.append(next)
             self.available.removeAll(where: { $0.uniqueIdentifier == next.uniqueIdentifier })
             
