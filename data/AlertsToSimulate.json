@@ -1,5 +1,5 @@
 {
-    "version": "2025.04.27.0923",
+    "version": "2027.01.01.1448",
     "alerts": [
         {
             "uid": 1,
@@ -725,8 +725,8 @@
             "uid": 73,
             "category": "abnormal",
             "alertType": "situation",
-            "action": "simulate",
-            "priority": "medium",
+            "action": "ignore",
+            "priority": "none",
             "aircraftName": "S22TG6",
             "message": "Flat Tire",
             "submessage": ""
@@ -839,6 +839,26 @@
             "priority": "medium",
             "aircraftName": "S22TG6",
             "message": "Wing Fire",
+            "submessage": ""
+        },
+        {
+            "uid": 85,
+            "category": "abnormal",
+            "alertType": "situation",
+            "action": "simulate",
+            "priority": "medium",
+            "aircraftName": "S22TG6",
+            "message": "Main Gear Flat Tire",
+            "submessage": ""
+        },
+        {
+            "uid": 86,
+            "category": "abnormal",
+            "alertType": "situation",
+            "action": "simulate",
+            "priority": "medium",
+            "aircraftName": "S22TG6",
+            "message": "Nose Gear Flat Tire",
             "submessage": ""
         },
         {

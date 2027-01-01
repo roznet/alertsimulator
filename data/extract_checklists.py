@@ -11,6 +11,7 @@ Line patterns:
  (1)  descriptoin .... ACTOIN are sub sub checklist item
  Line in all caps followed by Caution or Advisory are CAS messages, the following line in all cap is the cas message repeated
  line of the form: PFD Alerts Window: "text description" provide the text description for the current CAS messaeg relevant for that checklist
+ line of the form: Situation: Engine Failed (one per line) links the checklist to that situation in AlertsToSimulate.xlsx
  line of text that don't have normal text during a checklist are comments for the checklist
 
  items spans multiple line, until the next pattern they should be merged.
@@ -45,6 +46,7 @@ class Checklist:
     alert: Optional[str]
     alert_type: Optional[str]
     alert_message: Optional[str]
+    situations: List[str]
     steps: List[ChecklistStep]
 
 class ChecklistParser:
@@ -74,7 +76,7 @@ class ChecklistParser:
     def create_checklist_step(self, instruction: str, action: str, indent_level: int, 
                             step_number: Optional[str] = None) -> ChecklistStep:
         """Create a new ChecklistStep with the given parameters."""
-        is_conditional = instruction.lower().startswith(('if', 'when', 'verify'))
+        is_conditional = instruction.lower().startswith(('if', 'when'))
         return ChecklistStep(
             instruction=instruction,
             action=action,
@@ -83,6 +85,11 @@ class ChecklistParser:
             step_number=step_number,
             sub_steps=[]
         )
+
+    @staticmethod
+    def clean_action(action: str) -> str:
+        """Remove the dots that lead to the action and the one that ends it, never a decimal point (36.5)."""
+        return re.sub(r'\.{2,}', '', action.lstrip('. ')).strip().removesuffix('.')
 
     def find_parent_step(self, indent_level: int) -> Optional[ChecklistStep]:
         """Find the appropriate parent step for the current indent level."""
@@ -157,7 +164,8 @@ class ChecklistParser:
                 steps=[],
                 alert=None,
                 alert_type=None,
-                alert_message=None
+                alert_message=None,
+                situations=[]
             )
             self.current_step = None
             self.current_alert = None
@@ -201,9 +209,7 @@ class ChecklistParser:
             instruction = content.strip()
             action = action.strip() if action else ""
             
-            # Remove dots from action text
-            if action:
-                action = re.sub(r'\.+', '', action).strip()
+            action = self.clean_action(action)
             
             # Determine step number format
             step_number = None
@@ -249,9 +255,7 @@ class ChecklistParser:
             instruction = content.strip()
             action = action.strip() if action else ""
             
-            # Remove dots from action text
-            if action:
-                action = re.sub(r'\.+', '', action).strip()
+            action = self.clean_action(action)
             
             step = self.create_checklist_step(instruction, action, indent_level)
             self.add_step_to_checklist(step, indent_level)
@@ -275,6 +279,13 @@ class ChecklistParser:
             if not line:
                 continue
             
+            # A link, not text of the checklist
+            if line.startswith('Situation: '):
+                if not self.current_checklist or self.current_checklist.steps:
+                    raise ValueError(f"line {i}: a situation goes right after the title of its checklist")
+                self.current_checklist.situations.append(line.removeprefix('Situation: ').strip())
+                continue
+
             # Process each type of line in order of precedence
             # First check for headers and alerts
             self.process_section_header(line, i)

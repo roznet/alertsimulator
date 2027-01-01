@@ -14,17 +14,18 @@
 
 The columns of an alert are explained in `data/README.md`.
 
-## Content (version 2025.04.27.0923)
+## Content (version 2027.01.01.1448)
 
 | Aircraft | Alerts | Can be drawn | Checklists | Questions |
 |---|---|---|---|---|
-| S22TG6 | 84 | 63 | 132 | 34 |
+| S22TG6 | 86 | 64 | 132 | 34 |
 | S22TG7 | 121 | 106 | none | none |
 | SF50 | 193 | 193 | none | 63 |
 | E1000GX | 92 | 92 | none | none |
 | Phenom 300E | 17 | 17 (all memory items) | none | none |
 
-Alerts with priority `none` are never drawn; today these are exactly those with action `ignore`.
+Alerts with priority `none` are never drawn; today these are exactly those with action `ignore`. `uid` 73, "Flat Tire",
+is retired that way: 85 and 86 (main and nose gear) replace it, as the procedures differ.
 
 ## Matching an alert to its checklist
 
@@ -45,11 +46,13 @@ as soon as practicable"). `M BUS 1` as a warning is high voltage, but the low vo
 
 Now none are wrong, 6 offer a choice and 10 have none (`known_checklist_gaps.json`).
 
-The checklist also has procedures for situations (engine failure, cabin fire, wing fire), but only CAS alerts are matched, so
-they are never offered.
+**Situations** are linked by hand, never by similar words: a line `Situation: Engine Failed` right after the title of the checklist in
+`S22TG6-Checklists.txt`, which the import puts in `situations`. The level must be the same too. The owner approved the matches on
+2027-01-01, and a test lists them: change one only with the owner. The situation is the one in cruise, so "Engine Failed" and
+"Engine Fire" open the procedure in flight, and "Brake failed" the landing with one brake inoperative. S22TG7 has the same
+situations but no checklists.
 
-Later: an explicit link per alert (an optional list of checklist ids), approved by a pilot. It would settle `ANTI ICE PRESS`, whose
-description says which one, and allow situations.
+Later: the same kind of link for `ANTI ICE PRESS`, whose description says which one.
 
 ## Text to clean
 
@@ -69,8 +72,8 @@ version is newer, saves it in Documents. At launch the newer of that file and th
 
 ## Tools
 
-- `check_data.py` (run by CI): spreadsheet and JSON are the same, values are ones the app knows, uids are unique, and every
-  G6 warning or caution has exactly one checklist or is listed in `known_checklist_gaps.json`. It checks the data, not how the
+- `check_data.py` (run by CI): spreadsheet and JSON are the same, values are ones the app knows, uids are unique, the checklists are
+  what the import makes of their text with every decimal number (11 had lost the point: 365 for 36.5), and every G6 warning, caution or situation has exactly one checklist or is listed in `known_checklist_gaps.json`. It checks the data, not how the
   app matches.
 - `update_alerts.py --validate` compares **counts** per aircraft and type, not content. Its examples use `-j`, which
   doesn't exist: the JSON is given with `-o`. The content was compared separately on 2026-12-30 and is identical.

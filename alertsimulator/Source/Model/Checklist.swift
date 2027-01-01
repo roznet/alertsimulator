@@ -13,6 +13,8 @@ struct Checklist: Codable, Identifiable {
     let alert: String?
     let alertType: String?
     let alertMessage: String?
+    /// Situations it answers, linked by hand and approved by the owner
+    let situations: [String]?
     let steps: [ChecklistItem]
     
     enum CodingKeys: String, CodingKey {
@@ -22,6 +24,7 @@ struct Checklist: Codable, Identifiable {
         case alert
         case alertType = "alert_type"
         case alertMessage = "alert_message"
+        case situations
         case steps
     }
     

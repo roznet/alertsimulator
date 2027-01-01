@@ -48,22 +48,27 @@ struct Aircraft : Hashable, Equatable{
         return checklists
     }
     
-    /// The checklists for a warning or a caution: same message **and** same level, because the two levels of a
-    /// message have different procedures. Can be several (on ground or in flight): the pilot chooses.
+    /// The checklists for a situation are those linked to it in the data. For a warning or a caution: same message
+    /// **and** same level, because the two levels of a message have different procedures. Can be several (on ground or in flight): the pilot chooses.
     func checklists(for alert: FlightAlert) -> [Checklist] {
         let section: String
-        switch (alert.alertType, alert.category) {
-        case (.cas, .emergency): section = "EMERGENCY"
-        case (.cas, .abnormal): section = "ABNORMAL"
-        default: return []
+        switch alert.category {
+        case .emergency: section = "EMERGENCY"
+        case .abnormal: section = "ABNORMAL"
+        case .normal: return []
         }
         let message = alert.trimmedMessage
         guard !message.isEmpty else { return [] }
         return checklists.filter { checklist in
-            checklist.section == section && checklist.alert?.trimmingCharacters(in: .whitespacesAndNewlines) == message
+            guard checklist.section == section else { return false }
+            switch alert.alertType {
+            case .cas: return checklist.alert?.trimmingCharacters(in: .whitespacesAndNewlines) == message
+            case .situation: return checklist.situations?.contains(message) ?? false
+            case .memory: return false
+            }
         }
     }
-    
+
     var knowledgeQuestions: KnowledgeQuestions? {
         return try? KnowledgeQuestions.load(forAircraft: self.aircraftName)
     }
