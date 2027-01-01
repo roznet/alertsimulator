@@ -34,6 +34,9 @@ xcodebuild -project alertsimulator.xcodeproj -scheme alertsimulator \
   -destination 'platform=iOS Simulator,name=iPhone 17' test
 ```
 
+On the owner's Mac direct `xcodebuild` builds and tests are refused: run `jobq xcode` with the same arguments, without
+the word `xcodebuild`, then `jobq wait <job>`. Elsewhere run them as written.
+
 - CI (`.github/workflows/main.yml`) runs the unit tests on an iPad simulator and `data/check_data.py`, on every push to any
   branch. A cloud agent (no Xcode) has no other way to compile: never claim a Swift change works before its run is green.
   A test job "not acquired by Runner" never started: GitHub had no Mac free, and it says nothing about the code.
