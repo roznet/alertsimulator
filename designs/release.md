@@ -35,7 +35,7 @@ Alert Simulator sends you random cockpit alerts in flight, so you can practise y
 HOW IT WORKS
 1. Press Timer, choose how often and for how long, then Start alerts.
 2. Go back to your usual app, such as your electronic flight bag. Alerts come as notifications, at irregular times, so each one is a surprise.
-3. Tap the notification to open the alert. Press the flashing Warning or Caution key to acknowledge it and read its description.
+3. Tap the notification to open the alert. The message flashes until you press the Warning or Caution key, which also opens its description.
 4. Go through the motions: find your checklist, think through the decision and locate every switch and breaker you would need.
 5. Press Checklist to compare with the one in the app, and tick off the steps.
 
