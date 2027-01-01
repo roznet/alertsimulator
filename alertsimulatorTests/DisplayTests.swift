@@ -46,12 +46,23 @@ import Testing
         #expect(alert("A").level == .warning)
         #expect(alert("A", .abnormal).level == .caution)
         #expect(alert("A", .normal).level == .advisory)
-        #expect(alert("Engine Failed", type: .situation).level == .message)
+        #expect(alert("A").exercise == nil)
     }
 
     @Test func testAlertsWindowLines() {
         #expect(alert("OIL PRESS").alertsWindowLines == ["OIL PRESS - Description."])
-        #expect(alert("Engine Fire", type: .memory).alertsWindowLines == ["MEMORY ITEMS - Engine Fire - Description."])
+    }
+
+    /// The aircraft would not announce them: not in the CAS or Alerts window, nor on the alerts key
+    @Test func testSituationsHaveTheirOwnWindow() {
+        for (type, exercise) in [(FlightAlert.AlertType.situation, Exercise.situation), (.memory, .memoryItems)] {
+            let model = model()
+            let situation = alert("Engine Failed", type: type)
+            model.show(situation)
+            #expect(situation.exercise == exercise && situation.exerciseHeading == "Engine Failed")
+            #expect(situation.level == nil && situation.alertsWindowLines.isEmpty)
+            #expect(model.acknowledged && !model.alertsWindowOpen)
+        }
     }
 
     @Test func testKnowledgeQuestionsHaveTheirAnswers() throws {
@@ -60,9 +71,11 @@ import Testing
         let model = model()
         for _ in 0..<30 {
             let drawn = manager.drawNextAlert(alertParameters: AlertParameters(knowledgeQuestionProportion: 1))
-            #expect(drawn.isKnowledgeQuestion && drawn.alertsWindowLines.count == 4)
+            #expect(drawn.exercise == .quiz && drawn.quizQuestions.count == 3)
+            #expect(drawn.level == nil && drawn.alertsWindowLines.isEmpty)
+            #expect(all.allSections.contains(drawn.exerciseHeading))
             model.show(drawn)
-            #expect(model.questions.map { $0.question } == Array(drawn.alertsWindowLines.dropFirst()))
+            #expect(model.questions.map { $0.question } == drawn.quizQuestions)
             let known = all.sections.values.flatMap { $0.questions }
             #expect(model.questions.allSatisfy { known.contains($0) })
         }

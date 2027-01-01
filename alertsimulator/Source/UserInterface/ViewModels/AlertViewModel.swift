@@ -166,7 +166,8 @@ class AlertViewModel: ObservableObject {
     func show(_ alert: FlightAlert) {
         self.clearAlerts()
         self.currentAlert = alert
-        self.acknowledged = false
+        // A situation or quiz is in its own window: nothing to acknowledge
+        self.acknowledged = alert.level == nil
         self.checklists = self.alertAircraft.checklists(for: alert)
         self.checklist = self.checklists.count == 1 ? self.checklists.first : nil
         if alert.isKnowledgeQuestion {

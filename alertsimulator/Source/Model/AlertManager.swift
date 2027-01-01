@@ -96,7 +96,7 @@ struct AlertManager {
             category: .normal,
             action: .review,
             alertType: .situation,
-            message: "\(selectedSection) Knowledge Questions",
+            message: selectedSection + FlightAlert.knowledgeQuestionSuffix,
             uid: FlightAlert.knowledgeQuestionUid,
             submessage: submessage,
             aircraftName: aircraft.aircraftName

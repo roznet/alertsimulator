@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The display: instruments, CAS window, Alerts window. See `designs/cas-screen.md`.
+/// The display: instruments, CAS window, Alerts window, and over them the window of a situation or quiz. See `designs/cas-screen.md`.
 struct PFDView: View {
     @ObservedObject var alertViewModel: AlertViewModel
 
@@ -11,8 +11,8 @@ struct PFDView: View {
             ZStack(alignment: .topLeading) {
                 PFDBackground()
                 status
-                if let alert = alertViewModel.currentAlert, alert.level != .message {
-                    CASWindow(message: alert.trimmedMessage, level: alert.level, flashing: !alertViewModel.acknowledged,
+                if let alert = alertViewModel.currentAlert, let level = alert.level {
+                    CASWindow(message: alert.trimmedMessage, level: level, flashing: !alertViewModel.acknowledged,
                               fontSize: full ? min(max(20, size.width * 0.031), 32) : 26)
                         .frame(width: full ? size.width * 0.29 : min(size.width * 0.64, 290))
                         .frame(maxWidth: .infinity, alignment: .trailing)
@@ -24,6 +24,14 @@ struct PFDView: View {
                                height: size.height * (size.height > 380 ? 0.33 : 0.5))
                         .padding(10)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                }
+                if let alert = alertViewModel.currentAlert, let exercise = alert.exercise {
+                    ExerciseWindow(alert: alert, exercise: exercise)
+                        .frame(maxWidth: 560)
+                        .padding(.horizontal, 16)
+                        .padding(.top, 44)
+                        .padding(.bottom, 12)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
         }
