@@ -22,7 +22,7 @@ from (`alert-data.md`) answered 404.
 The app now looks like the aircraft's display.
 
 • New display with CAS window, Alerts window and softkeys, made for iPad and working on iPhone
-• Each warning and caution opens its own checklist, which you can tick off (SR22T G6)
+• Warnings and cautions now open the checklist for their own level, which you can tick off (SR22T G6)
 • Important: some checklist figures had lost their decimal point, such as 365 for 36.5 in.Hg and 1215 for 121.5 MHz. They are now correct
 • Checklists for situations such as an engine failure or a cabin fire (SR22T G6)
 • Situations and quizzes have their own window, and Setup lets you choose how often they come
@@ -30,17 +30,31 @@ The app now looks like the aircraft's display.
 
 ### Description
 
-Alert Simulator sends you random cockpit alerts in flight, so you can practise your response when there is little else to do.
+Alert Simulator sends you random cockpit alerts in flight, so you can practise your response when there is little else to do. The alert comes up on a screen that looks like the aircraft's display; you do the rest, as you would for real.
 
-Set how long and how often, then go back to your usual app, such as your electronic flight bag. Once in a while a notification comes. Tap it, and the alert is there on a screen that looks like the aircraft's display. Find the checklist, think through the decision and locate every switch you would need. Then open the checklist in the app to compare. Or press Alert now to get one straight away.
+HOW IT WORKS
+1. Press Timer, choose how often and for how long, then Start alerts.
+2. Go back to your usual app, such as your electronic flight bag. Alerts come as notifications, at irregular times, so each one is a surprise.
+3. Tap the notification to open the alert. The message flashes until you press the Warning or Caution key, which also opens its description.
+4. Go through the motions: find your checklist, think through the decision and locate every switch and breaker you would need.
+5. Press Checklist to compare with the one in the app, and tick off the steps.
 
-You get:
-• Crew alerting (CAS) messages: warnings, cautions and advisories
+No time to set up a flight? Press Alert now for one straight away.
+
+WHAT YOU GET
+• Crew alerting (CAS) messages: warnings, cautions and advisories, in the CAS window as on the aircraft
 • Situations, such as an engine failure or a flat tire: what would you do?
-• Short quizzes about your aircraft
+• Short quizzes about your aircraft, with the answers one at a time
 
-Alerts are available for the Cirrus SR22T G6 and G7, the Cirrus Vision Jet SF50, the Epic E1000 GX and the Phenom 300E. Checklists are included for the SR22T G6, and quizzes for the SR22T G6 and SF50.
+In Setup you choose your aircraft and how often situations and quizzes come.
 
-For training only. Always use the approved checklists and manuals of your aircraft.
+AIRCRAFT
+• Cirrus SR22T G6: alerts, checklists and quizzes
+• Cirrus Vision Jet SF50: alerts and quizzes
+• Cirrus SR22T G7, Epic E1000 GX and Phenom 300E: alerts
+
+Made for iPad, in portrait or landscape, and works on iPhone too.
+
+For training only. Always use the approved checklists and manuals of your aircraft, and fly the aircraft first.
 
 This app is open source on GitHub.
