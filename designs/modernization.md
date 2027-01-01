@@ -114,7 +114,7 @@ Each is one or two PRs and leaves the app working.
 | 4. History | Alerts given, "review this one", draws that favour those | |
 | 5. Data | Checklists for SF50 and S22TG7 (situations of the S22TG6: done), source in a text format that can be reviewed in a diff | |
 
-Phases 0 to 2 are worth a release (1.4) by themselves.
+Phases 0 to 3 are in 1.4. See `release.md`.
 
 ## 5. Decisions for the owner
 
