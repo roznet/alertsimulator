@@ -47,6 +47,7 @@ struct Settings {
         case medium_priority_multiplier = "medium_priority_multiplier"
         case low_priority_multiplier = "low_priority_multiplier"
         case knowledge_question_proportion = "knowledge_question_proportion"
+        case situation_proportion = "situation_proportion"
     }
     
     @UserStorage(key: Key.current_flight_start, defaultValue: Date())
@@ -91,6 +92,9 @@ struct Settings {
     @UserStorage(key: Key.knowledge_question_proportion, defaultValue: 0.1)
     var knowledgeQuestionProportion: Double
 
+    @UserStorage(key: Key.situation_proportion, defaultValue: AlertParameters.defaultSituationProportion)
+    var situationProportion: Double
+
     var currentAircraft : Aircraft {
         return Aircraft(aircraftName: self.currentAircraftName)
     }
@@ -118,6 +122,7 @@ extension Settings {
         get {
             return AlertParameters(
                 knowledgeQuestionProportion: knowledgeQuestionProportion,
+                situationProportion: situationProportion,
                 alertRepeatThreshold: alertRepeatThreshold,
                 highPriorityMultiplier: highPriorityMultiplier,
                 mediumPriorityMultiplier: mediumPriorityMultiplier,
@@ -126,6 +131,7 @@ extension Settings {
         }
         set {
             knowledgeQuestionProportion = newValue.knowledgeQuestionProportion
+            situationProportion = newValue.situationProportion
             alertRepeatThreshold = newValue.alertRepeatThreshold
             highPriorityMultiplier = newValue.highPriorityMultiplier
             mediumPriorityMultiplier = newValue.mediumPriorityMultiplier

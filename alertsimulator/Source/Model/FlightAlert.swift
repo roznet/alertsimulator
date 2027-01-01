@@ -58,7 +58,7 @@ struct FlightAlert : Codable, CustomStringConvertible, Hashable {
         }
     }
     
-    /// Three questions of one section, drawn by `AlertManager`. Not in the data.
+    /// Up to three questions of one section, drawn by `AlertManager`. Not in the data.
     static let knowledgeQuestionUid = -2
     static let knowledgeQuestionSuffix = " Knowledge Questions"
     

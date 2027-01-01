@@ -84,9 +84,9 @@ struct AlertManager {
         
         // Get questions from that section
         let questions = aircraft.knowledgeQuestions(for: selectedSection)
-        guard questions.count >= 3 else { return nil }
+        guard !questions.isEmpty else { return nil }
         
-        // Randomly select 3 questions
+        // Up to 3: some sections have fewer, and refusing those made quizzes rarer than asked for
         let selectedQuestions = Array(questions.shuffled().prefix(3))
         
         // Format the submessage with just the questions
@@ -114,22 +114,29 @@ struct AlertManager {
             }
         }
         
-        // If we didn't draw a knowledge question or couldn't get one, draw a regular alert
-        return self.drawAlert(alerts: self.available, alertParameters: alertParameters)
+        // Then the type, so that high priorities among the situations don't crowd out the CAS messages
+        return self.drawAlert(alerts: self.candidates(alertParameters: alertParameters), alertParameters: alertParameters)
     }
-    
-    func computeProbabilities(alerts : [FlightAlert], alertParameters : AlertParameters) -> [Double] {
-        typealias Priority = FlightAlert.Priority
-        let categoryCount = Dictionary(grouping: self.available, by: { $0.priority }).mapValues({$0.count})
-        let multiplier : [Priority : Double] = [
-            .low : alertParameters.lowPriorityMultiplier,
-            .medium : alertParameters.mediumPriorityMultiplier,
-            .high : alertParameters.highPriorityMultiplier,
-            .none : 0.0
-        ]
-        let total : Double = categoryCount.reduce(0) { $0 + Double($1.value) * (multiplier[$1.key] ?? 0.0)}
-        let probabilities : [Double] = alerts.map { (multiplier[$0.priority] ?? 0.0) / total}
-        return probabilities
+
+    /// The CAS messages, or the situations and memory items. An aircraft that has none of one type gets the other.
+    private func candidates(alertParameters: AlertParameters) -> [FlightAlert] {
+        let drawable = self.available.filter { self.weight($0, alertParameters) > 0 }
+        let situations = drawable.filter { $0.level == nil }
+        let cas = drawable.filter { $0.level != nil }
+        // Its share of all alerts, as a share of those that aren't a quiz
+        let notQuiz = 1 - alertParameters.knowledgeQuestionProportion
+        let share = notQuiz > 0 ? alertParameters.situationProportion / notQuiz : alertParameters.situationProportion
+        let (chosen, other) = Double.random(in: 0..<1) < share ? (situations, cas) : (cas, situations)
+        return chosen.isEmpty ? other : chosen
+    }
+
+    private func weight(_ alert: FlightAlert, _ parameters: AlertParameters) -> Double {
+        switch alert.priority {
+        case .high: return parameters.highPriorityMultiplier
+        case .medium: return parameters.mediumPriorityMultiplier
+        case .low: return parameters.lowPriorityMultiplier
+        case .none: return 0
+        }
     }
     
     mutating func reset(aircraft : Aircraft? = nil) {
@@ -159,8 +166,7 @@ struct AlertManager {
     }
     
     func drawAlert(alerts : [FlightAlert], alertParameters : AlertParameters) -> FlightAlert {
-        let probabilities = self.computeProbabilities(alerts: alerts, alertParameters: alertParameters)
-        let next = drawRandomElement(elements: alerts, probabilities: probabilities)
+        let next = drawRandomElement(elements: alerts, probabilities: alerts.map { self.weight($0, alertParameters) })
         return next ?? self.sampleAlert
     }
 }

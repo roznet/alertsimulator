@@ -9,6 +9,7 @@ struct SettingsView: View {
     @State private var mediumPriorityMultiplier: Double
     @State private var lowPriorityMultiplier: Double
     @State private var knowledgeQuestionProportion: Double
+    @State private var situationProportion: Double
     @State private var showHelp: Bool = false
     
     // Add default values as static constants
@@ -26,6 +27,7 @@ struct SettingsView: View {
         _mediumPriorityMultiplier = State(initialValue: Settings.shared.mediumPriorityMultiplier)
         _lowPriorityMultiplier = State(initialValue: Settings.shared.lowPriorityMultiplier)
         _knowledgeQuestionProportion = State(initialValue: Settings.shared.knowledgeQuestionProportion)
+        _situationProportion = State(initialValue: Settings.shared.situationProportion)
     }
     
     var body: some View {
@@ -43,6 +45,16 @@ struct SettingsView: View {
                     }
                 }
                 
+                Section {
+                    LabeledContent("CAS messages", value: percent(max(0, 1 - situationProportion - knowledgeQuestionProportion)))
+                    share("Situations", $situationProportion, takesFrom: $knowledgeQuestionProportion)
+                    share("Quizzes", $knowledgeQuestionProportion, takesFrom: $situationProportion)
+                } header: {
+                    Text("Mix")
+                } footer: {
+                    Text("Changes apply from the next flight. An aircraft without one of these gets more of the others.")
+                }
+
                 Section(header: Text("Alert Repeat Prevention")) {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Minimum alerts before repeat")
@@ -85,21 +97,6 @@ struct SettingsView: View {
                         }
                     }
                 }
-                
-                Section(header: Text("Knowledge Questions")) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Knowledge Question Proportion")
-                        HStack {
-                            Slider(value: $knowledgeQuestionProportion, in: 0...1, step: 0.05)
-                            Text("\(Int(knowledgeQuestionProportion * 100))%")
-                        }
-                        if showHelp {
-                            Text("Controls the proportion of knowledge questions versus regular alerts. For example, setting to 20% means that 20% of the alerts will be knowledge questions and 80% will be regular alerts.")
-                                .font(.caption)
-                                .foregroundColor(.gray)
-                        }
-                    }
-                }
             }
             .navigationTitle("Setup")
             .navigationBarTitleDisplayMode(.inline)
@@ -136,6 +133,19 @@ struct SettingsView: View {
     }
     
     private var aircraft: Aircraft { Aircraft(aircraftName: aircraftName) }
+
+    private func percent(_ share: Double) -> String { "\(Int((share * 100).rounded()))%" }
+
+    /// CAS messages are what is left. When nothing is, the other share gives way.
+    private func share(_ title: String, _ value: Binding<Double>, takesFrom other: Binding<Double>) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            LabeledContent(title, value: percent(value.wrappedValue))
+            Slider(value: value, in: 0...1, step: 0.05) { Text(title) }
+                .onChange(of: value.wrappedValue) { _, new in
+                    if new + other.wrappedValue > 1 { other.wrappedValue = 1 - new }
+                }
+        }
+    }
     
     private func resetToDefaults() {
         alertRepeatThreshold = Self.defaultAlertRepeatThreshold
@@ -143,6 +153,7 @@ struct SettingsView: View {
         mediumPriorityMultiplier = Self.defaultMediumPriorityMultiplier
         lowPriorityMultiplier = Self.defaultLowPriorityMultiplier
         knowledgeQuestionProportion = Self.defaultKnowledgeQuestionProportion
+        situationProportion = AlertParameters.defaultSituationProportion
     }
     
     private func saveSettings() {
@@ -151,6 +162,7 @@ struct SettingsView: View {
         Settings.shared.mediumPriorityMultiplier = mediumPriorityMultiplier
         Settings.shared.lowPriorityMultiplier = lowPriorityMultiplier
         Settings.shared.knowledgeQuestionProportion = knowledgeQuestionProportion
+        Settings.shared.situationProportion = situationProportion
         if aircraftName != alertViewModel.selectedAircraftName {
             alertViewModel.selectedAircraftName = aircraftName
             alertViewModel.updateAircraft()
