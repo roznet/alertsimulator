@@ -3,7 +3,7 @@
 > What the main screen imitates and how it behaves. **Status: built** (2026-12-30), after a mockup the
 > owner tried. Not yet used in flight.
 >
-> Key files: `ContentView` (keys, what goes where), `PFDView`, `PFDBackground`, `SoftkeyBar`, `AnswerPanel`, `PFDLayout`, `CASLevel`.
+> Key files: `ContentView` (keys, what goes where), `PFDView`, `PFDBackground`, `SoftkeyBar`, `ExerciseWindow`, `AnswerPanel`, `PFDLayout`, `CASLevel`.
 
 ## Reference
 
@@ -27,7 +27,9 @@ It must be right in the CAS window, the softkey and the notification.
 3. Pressing it acknowledges: flashing stops, the Alerts window opens, the key says "Alerts" again and opens or closes the window.
 4. The message stays until **Clear**. **Checklist** opens the answer; if several fit, it asks which one. For questions the key is
    **Answers**, shown one at a time.
-5. Situations and questions are not CAS messages: only in the Alerts window, softkey "Message".
+5. Situations, memory items and quizzes are not CAS messages, so they never use the CAS window, the Alerts window or the level
+   softkey. They open at once in their own window (`ExerciseWindow`) in the middle, titled "Situation" ("What would you do?"),
+   "Memory items" or "Quiz", in violet or green, colours the display doesn't use. **Clear** closes it. (Owner's decision, 2027-01-01.)
 
 A new alert takes the place of the one before, so the pilot always lands on the one they tapped. The aircraft would list both.
 **Checklist** is dimmed when the app has none, which includes all situations.

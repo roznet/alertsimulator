@@ -37,8 +37,11 @@ set outside the tests (`modernization.md`, finding 3).
 
 ## Drawing
 
-With probability `knowledgeQuestionProportion`, three questions of one section, as an alert with `uid` -2.
-Otherwise an alert weighted by its priority's multiplier (`none` is 0, never drawn). The last
+With probability `knowledgeQuestionProportion`, up to three questions of one section, as an alert with `uid` -2.
+Otherwise first the type: with `situationProportion` (a share of **all** alerts) a situation or memory item, else a CAS message.
+Then one alert of that type, weighted by its priority's multiplier (`none` is 0, never drawn). By default 75% CAS, 15% situations,
+10% quizzes. Without the first step, situations were a third of the G6 alerts, as all are high or medium. An aircraft that has
+none of a type gets the others. The last
 `alertRepeatThreshold` alerts are left out. That memory is lost at each start: it doesn't span flights.
 
 ## What is saved

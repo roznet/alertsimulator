@@ -13,7 +13,7 @@ enum PFDStyle {
         switch level {
         case .warning: return warning
         case .caution: return caution
-        case .advisory, .message: return .white
+        case .advisory: return .white
         }
     }
 

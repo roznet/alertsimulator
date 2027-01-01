@@ -1,7 +1,11 @@
 import Foundation
 
 struct AlertParameters : Hashable, Codable {
+    static let defaultSituationProportion = 0.15
+
+    /// Shares of all alerts. CAS messages are the rest.
     var knowledgeQuestionProportion: Double
+    var situationProportion: Double
     var alertRepeatThreshold: Int
     var highPriorityMultiplier: Double
     var mediumPriorityMultiplier: Double
@@ -10,6 +14,7 @@ struct AlertParameters : Hashable, Codable {
     
     init(
         knowledgeQuestionProportion: Double = 0.0,
+        situationProportion: Double = AlertParameters.defaultSituationProportion,
         alertRepeatThreshold: Int = 3,
         highPriorityMultiplier: Double = 10.0,
         mediumPriorityMultiplier: Double = 5.0,
@@ -17,6 +22,7 @@ struct AlertParameters : Hashable, Codable {
         randomOffsetRange: Double = 0.0
     ) {
         self.knowledgeQuestionProportion = knowledgeQuestionProportion
+        self.situationProportion = situationProportion
         self.alertRepeatThreshold = alertRepeatThreshold
         self.highPriorityMultiplier = highPriorityMultiplier
         self.mediumPriorityMultiplier = mediumPriorityMultiplier

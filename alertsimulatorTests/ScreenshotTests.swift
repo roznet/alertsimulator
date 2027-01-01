@@ -52,6 +52,14 @@ private let folder = ProcessInfo.processInfo.environment["SCREENSHOTS"]
             try await save(ContentView(alertViewModel: warning), "\(name)-3-open", size: size)
             warning.answerOpen = true
             try await save(ContentView(alertViewModel: warning), "\(name)-4-checklist", size: size)
+
+            try await save(ContentView(alertViewModel: try model("Anti Ice Failed")), "\(name)-7-situation", size: size)
+            var manager = AlertManager()
+            let quiz = try model()
+            quiz.show(manager.drawNextAlert(alertParameters: AlertParameters(knowledgeQuestionProportion: 1)))
+            try await save(ContentView(alertViewModel: quiz), "\(name)-8-quiz", size: size)
+            quiz.answerOpen = true
+            try await save(ContentView(alertViewModel: quiz), "\(name)-9-answers", size: size)
         }
         let (name, size) = Self.sizes[0]
         let caution = try model("ALT 1", .abnormal)
@@ -60,15 +68,6 @@ private let folder = ProcessInfo.processInfo.environment["SCREENSHOTS"]
         let several = try model("CHT")
         several.answerOpen = true
         try await save(ContentView(alertViewModel: several), "\(name)-6-choice", size: size)
-        let situation = try model("Engine Failed")
-        try await save(ContentView(alertViewModel: situation), "\(name)-7-situation", size: size)
-
-        var manager = AlertManager()
-        let questions = try model()
-        questions.show(manager.drawNextAlert(alertParameters: AlertParameters(knowledgeQuestionProportion: 1)))
-        questions.pressAlertsKey()
-        questions.answerOpen = true
-        try await save(ContentView(alertViewModel: questions), "\(name)-8-questions", size: size)
 
         let setup = try model()
         setup.selectedIntervalMinutes = 15

@@ -118,7 +118,7 @@ struct ContentView: View {
         switch level {
         case .warning: return Softkey(title: level.rawValue, look: .warning, action: action)
         case .caution: return Softkey(title: level.rawValue, look: .caution, action: action)
-        case .advisory, .message: return Softkey(title: level.rawValue, look: .white, action: action)
+        case .advisory: return Softkey(title: level.rawValue, look: .white, action: action)
         }
     }
 }
