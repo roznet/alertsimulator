@@ -248,9 +248,43 @@ final class MockNotificationCenter: UserNotificationCenter {
         for real in aircraft.alerts {
             let section = real.category == .emergency ? "EMERGENCY" : "ABNORMAL"
             for checklist in aircraft.checklists(for: real) {
-                #expect(checklist.section == section && checklist.alert == real.trimmedMessage)
+                #expect(checklist.section == section)
+                let linked = real.alertType == .situation ? checklist.situations?.contains(real.trimmedMessage) == true : checklist.alert == real.trimmedMessage
+                #expect(linked)
             }
         }
+    }
+
+    /// The matches the owner approved (`designs/alert-data.md`)
+    @Test func testSituationsHaveTheirChecklist() {
+        let aircraft = Aircraft(aircraftName: "S22TG6")
+        let titles = Dictionary(uniqueKeysWithValues: aircraft.alerts.filter { $0.exercise == .situation && $0.priority != .none }.map {
+            ($0.trimmedMessage, aircraft.checklists(for: $0).map { $0.title })
+        })
+        #expect(titles == [
+            "ADC Failed": ["Air Data Computer (ADC) Failure"],
+            "AHRS Failed": ["Attitude & Heading Reference System (AHRS) Failure"],
+            "Anti Ice Failed": ["Anti-Ice System Failure / Excessive Ice Accumulation"],
+            "Autopilot Failed": ["Electric Trim/Autopilot Failure"],
+            "Brake failed": ["Landing With Failed Brakes One brake inoperative"],
+            "Cabin Fire": ["Cabin Fire In Flight"],
+            "Electric Trim Failed": ["Electric Trim/Autopilot Failure"],
+            "Engine Failed": ["Engine Failure In Flight"],
+            "Engine Fire": ["Engine Fire In Flight"],
+            "Lift Transducer has ice": ["Heated Lift Transducer Malfunction"],
+            "Main Gear Flat Tire": ["Landing With Flat Tire Main Gear"],
+            "Manifold Pressure is dropping": ["Unexpected Loss Of Manifold Pressure"],
+            "Nose Gear Flat Tire": ["Landing With Flat Tire Nose Gear"],
+            "Partial Power Loss": ["Engine Partial Power Loss"],
+            "Windshield ice but not wings": ["Windshield De-Ice System Malfunction"],
+            "Wing Fire": ["Wing Fire In Flight"],
+        ])
+    }
+
+    /// The import once dropped the point: reduce to less than 365
+    @Test func testChecklistsKeepDecimals() throws {
+        let checklists = Aircraft(aircraftName: "S22TG6").checklists(for: alert("MAN PRESSURE"))
+        #expect(try #require(checklists.first).lines.first?.step.action == "REDUCE MAP TO LESS THAN 36.5 IN.HG")
     }
 
     /// After a launch from a tap, the aircraft selected may not be the one of the alert

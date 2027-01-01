@@ -53,7 +53,10 @@ private let folder = ProcessInfo.processInfo.environment["SCREENSHOTS"]
             warning.answerOpen = true
             try await save(ContentView(alertViewModel: warning), "\(name)-4-checklist", size: size)
 
-            try await save(ContentView(alertViewModel: try model("Anti Ice Failed")), "\(name)-7-situation", size: size)
+            let situation = try model("AHRS Failed")
+            try await save(ContentView(alertViewModel: situation), "\(name)-7-situation", size: size)
+            situation.answerOpen = true
+            try await save(ContentView(alertViewModel: situation), "\(name)-7b-situation-checklist", size: size)
             var manager = AlertManager()
             let quiz = try model()
             quiz.show(manager.drawNextAlert(alertParameters: AlertParameters(knowledgeQuestionProportion: 1)))

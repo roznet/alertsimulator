@@ -6,6 +6,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Cabin",
@@ -177,7 +178,7 @@
                     {
                         "instruction": "Verify probe is hot.",
                         "action": "",
-                        "is_conditional": true,
+                        "is_conditional": false,
                         "indent_level": 2,
                         "step_number": "(1)",
                         "sub_steps": []
@@ -648,7 +649,7 @@
                     },
                     {
                         "instruction": "Propeller",
-                        "action": "CONDITION (INDENTATIONS, NICKS, ETC)",
+                        "action": "CONDITION (INDENTATIONS, NICKS, ETC.)",
                         "is_conditional": false,
                         "indent_level": 1,
                         "step_number": "f",
@@ -901,6 +902,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Cabin",
@@ -968,7 +970,7 @@
                     {
                         "instruction": "Verify evidence of deicing fluid from spray nozzles.",
                         "action": "",
-                        "is_conditional": true,
+                        "is_conditional": false,
                         "indent_level": 2,
                         "step_number": "(1)",
                         "sub_steps": []
@@ -1072,7 +1074,7 @@
                     {
                         "instruction": "Verify LH and RH Operation.",
                         "action": "",
-                        "is_conditional": true,
+                        "is_conditional": false,
                         "indent_level": 2,
                         "step_number": "(1)",
                         "sub_steps": []
@@ -1113,7 +1115,7 @@
                     {
                         "instruction": "Verify evidence of deicing fluid along length of panel.",
                         "action": "",
-                        "is_conditional": true,
+                        "is_conditional": false,
                         "indent_level": 2,
                         "step_number": "(1)",
                         "sub_steps": []
@@ -1162,7 +1164,7 @@
                     {
                         "instruction": "Verify evidence of deicing fluid along length of panels.",
                         "action": "",
-                        "is_conditional": true,
+                        "is_conditional": false,
                         "indent_level": 2,
                         "step_number": "(1)",
                         "sub_steps": []
@@ -1186,7 +1188,7 @@
                     {
                         "instruction": "Verify Stall Warning audio alert after lifting stall vane with",
                         "action": "",
-                        "is_conditional": true,
+                        "is_conditional": false,
                         "indent_level": 2,
                         "step_number": "(1)",
                         "sub_steps": []
@@ -1261,7 +1263,7 @@
                     {
                         "instruction": "Verify evidence of deicing fluid along length of panels and elevator horns.",
                         "action": "",
-                        "is_conditional": true,
+                        "is_conditional": false,
                         "indent_level": 2,
                         "step_number": "(1)",
                         "sub_steps": []
@@ -1310,7 +1312,7 @@
                     {
                         "instruction": "Verify evidence of deicing fluid along length of panels.",
                         "action": "",
-                        "is_conditional": true,
+                        "is_conditional": false,
                         "indent_level": 2,
                         "step_number": "(1)",
                         "sub_steps": []
@@ -1408,6 +1410,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Preflight Inspection",
@@ -1458,6 +1461,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "External Power (If applicable)",
@@ -1604,6 +1608,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Ignition Switch",
@@ -1766,6 +1771,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Flaps",
@@ -1808,6 +1814,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Parking Brake",
@@ -1858,6 +1865,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Doors",
@@ -2184,7 +2192,7 @@
             {
                 "instruction": "Verify airframe is free of contamination immediately before takeoff.",
                 "action": "",
-                "is_conditional": true,
+                "is_conditional": false,
                 "indent_level": 0,
                 "step_number": "34",
                 "sub_steps": []
@@ -2206,6 +2214,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Brakes",
@@ -2256,6 +2265,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Flaps",
@@ -2322,6 +2332,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Oxygen",
@@ -2388,10 +2399,11 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Power Lever",
-                "action": "REDUCE TO 305 IN HG",
+                "action": "REDUCE TO 30.5 IN. HG",
                 "is_conditional": false,
                 "indent_level": 0,
                 "step_number": "1",
@@ -2487,6 +2499,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "PITOT HEAT Switch",
@@ -2612,6 +2625,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Flaps",
@@ -2671,6 +2685,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Anti-Ice System",
@@ -2729,6 +2744,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Oxygen",
@@ -2748,7 +2764,7 @@
             },
             {
                 "instruction": "Power Lever",
-                "action": "REDUCE TO 305 IN HG OR LESS",
+                "action": "REDUCE TO 30.5 IN. HG OR LESS",
                 "is_conditional": false,
                 "indent_level": 0,
                 "step_number": "3",
@@ -2796,7 +2812,7 @@
             },
             {
                 "instruction": "Mixture",
-                "action": "LEAN 05 GPH AND MONITOR",
+                "action": "LEAN 0.5 GPH AND MONITOR",
                 "is_conditional": false,
                 "indent_level": 0,
                 "step_number": "8",
@@ -2851,6 +2867,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Oxygen",
@@ -2909,7 +2926,7 @@
                 "sub_steps": [
                     {
                         "instruction": "Power Lever",
-                        "action": "SMOOTHLY REDUCE MAP TO 18 - 20 IN HG",
+                        "action": "SMOOTHLY REDUCE MAP TO 18 - 20 IN. HG",
                         "is_conditional": false,
                         "indent_level": 1,
                         "step_number": "a",
@@ -3073,6 +3090,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Seat Belt and Shoulder Harness",
@@ -3123,6 +3141,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Flaps",
@@ -3190,6 +3209,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Flaps",
@@ -3256,6 +3276,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Autopilot",
@@ -3314,6 +3335,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Power Lever",
@@ -3404,6 +3426,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Fuel Pump (if used)",
@@ -3478,6 +3501,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Pitot Heat",
@@ -3520,6 +3544,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Airplane Control",
@@ -3554,6 +3579,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Airplane Control",
@@ -3572,6 +3598,9 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [
+            "Brake failed"
+        ],
         "steps": [
             {
                 "instruction": "Land on the side of runway corresponding to the inoperative brake.",
@@ -3598,6 +3627,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Divert to the longest, widest runway with the most direct headwind.",
@@ -3640,6 +3670,9 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [
+            "Main Gear Flat Tire"
+        ],
         "steps": [
             {
                 "instruction": "Land on the side of the runway corresponding to the good tire.",
@@ -3674,6 +3707,9 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [
+            "Nose Gear Flat Tire"
+        ],
         "steps": [
             {
                 "instruction": "Land in the center of the runway.",
@@ -3708,6 +3744,7 @@
         "alert": "OIL PRESS",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "If In-Flight",
@@ -3726,6 +3763,7 @@
         "alert": "OIL TEMP",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Power",
@@ -3768,10 +3806,11 @@
         "alert": "MAN PRESSURE",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Power Lever",
-                "action": "REDUCE TO LESS THAN 365\"",
+                "action": "REDUCE TO LESS THAN 36.5\"",
                 "is_conditional": false,
                 "indent_level": 0,
                 "step_number": "1",
@@ -3810,6 +3849,7 @@
         "alert": "START ENGAGED",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Ignition Switch",
@@ -3868,6 +3908,7 @@
         "alert": "START ENGAGED",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Ignition Switch",
@@ -3902,6 +3943,7 @@
         "alert": "ALT AIR OPEN",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Manifold Pressure",
@@ -3929,7 +3971,7 @@
             },
             {
                 "instruction": "Power",
-                "action": "REDUCE TO 305 INHG WHEN PRACTICAL",
+                "action": "REDUCE TO 30.5 IN.HG WHEN PRACTICAL",
                 "is_conditional": false,
                 "indent_level": 0,
                 "step_number": "3",
@@ -3952,6 +3994,7 @@
         "alert": "FUEL LOW TOTAL",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Fuel Quantity Gauges",
@@ -4012,6 +4055,7 @@
         "alert": "FUEL IMBALANCE",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Fuel Quantity Gauges",
@@ -4070,6 +4114,7 @@
         "alert": "FUEL IMBALANCE",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Fuel Quantity Gauges",
@@ -4128,6 +4173,7 @@
         "alert": "M BUS 1",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Perform Alt 1 Caution (Failure) Checklist.",
@@ -4146,6 +4192,7 @@
         "alert": "M BUS 2",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Perform Alt 1 Caution (Failure) and Alt 2 Caution (Failure) Checklists.",
@@ -4164,6 +4211,7 @@
         "alert": "BATT 1",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Main Bus 1, 2 and Non-Essential Bus Loads",
@@ -4198,6 +4246,7 @@
         "alert": "ALT 1",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "ALT 1 Caution (Failure)",
@@ -4313,6 +4362,7 @@
         "alert": "ALT 2",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "ALT 2 Caution (Failure)",
@@ -4371,6 +4421,7 @@
         "alert": "AVIONICS OFF",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "AVIONICS Switch",
@@ -4389,6 +4440,7 @@
         "alert": "PFD FAN FAIL",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "AVIONICS FAN 2 Circuit Breaker",
@@ -4432,6 +4484,7 @@
         "alert": "MFD FAN FAIL",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "AVIONICS FAN 1 Circuit Breaker",
@@ -4475,6 +4528,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "INSTRUMENT dimmer knob",
@@ -4509,6 +4563,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Pitot Heat",
@@ -4535,6 +4590,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Pitot Heat",
@@ -4553,6 +4609,7 @@
         "alert": "PITOT HEAT FAIL",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Pitot Circuit Breaker",
@@ -4604,6 +4661,7 @@
         "alert": "PITOT HEAT REQD",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Pitot Heat",
@@ -4622,6 +4680,10 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [
+            "Autopilot Failed",
+            "Electric Trim Failed"
+        ],
         "steps": [
             {
                 "instruction": "Airplane Control",
@@ -4721,6 +4783,7 @@
         "alert": "FLAPS OVERSPEED",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Airspeed",
@@ -4755,6 +4818,7 @@
         "alert": "TAKEOFF FLAPS",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Takeoff",
@@ -4789,6 +4853,7 @@
         "alert": "FLAPS CLIMB",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Flaps",
@@ -4807,6 +4872,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Engine Power",
@@ -4874,6 +4940,7 @@
         "alert": "BRAKE TEMP",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Stop aircraft and allow the brakes to cool.",
@@ -4892,6 +4959,7 @@
         "alert": "OXYGEN QTY",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Oxygen Pressure and Flow Rate",
@@ -4943,6 +5011,7 @@
         "alert": "OXYGEN QTY",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Oxygen Supply",
@@ -4961,6 +5030,7 @@
         "alert": "OXYGEN QTY",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "If use of oxygen is anticipated, verify adequate oxygen supply for flight duration. See Performance Tab - Oxygen Duration.",
@@ -4979,6 +5049,7 @@
         "alert": "OXYGEN RQD",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Oxygen System",
@@ -5021,6 +5092,7 @@
         "alert": "OXYGEN LEFT ON",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Oxygen System",
@@ -5039,6 +5111,7 @@
         "alert": "CHECK OXYGEN",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Pulse Oximeter",
@@ -5106,6 +5179,9 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [
+            "Windshield ice but not wings"
+        ],
         "steps": [
             {
                 "instruction": "ICE PROTECT 1 Circuit Breaker",
@@ -5181,6 +5257,9 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [
+            "Lift Transducer has ice"
+        ],
         "steps": [
             {
                 "instruction": "If ice forms on lift transducer vane:",
@@ -5271,6 +5350,7 @@
         "alert": "ANTI ICE TEMP",
         "alert_type": null,
         "alert_message": "Temperature is too low for ice protection (TKS)",
+        "situations": [],
         "steps": [
             {
                 "instruction": "ICE PROTECT System Switch",
@@ -5297,6 +5377,7 @@
         "alert": "ANTI ICE QTY",
         "alert_type": null,
         "alert_message": "Fluid quantity is low (TKS)",
+        "situations": [],
         "steps": [
             {
                 "instruction": "Icing Conditions",
@@ -5315,6 +5396,7 @@
         "alert": "ANTI ICE QTY",
         "alert_type": null,
         "alert_message": "Fluid quantity imbalance has been detected",
+        "situations": [],
         "steps": [
             {
                 "instruction": "Imbalance between left and right sensed fluid quantity is greater than 1.0 gallon:",
@@ -5440,6 +5522,7 @@
         "alert": "ANTI ICE PRESS",
         "alert_type": null,
         "alert_message": "Tail pressure is low (TKS)",
+        "situations": [],
         "steps": [
             {
                 "instruction": "ICE PROTECT 1 and 2 Circuit Breakers",
@@ -5533,6 +5616,7 @@
         "alert": "ANTI ICE PRESS",
         "alert_type": null,
         "alert_message": "Pressure is high (TKS)",
+        "situations": [],
         "steps": [
             {
                 "instruction": "Evidence of Anti-Ice Flow",
@@ -5559,6 +5643,7 @@
         "alert": "ANTI ICE SPEED",
         "alert_type": null,
         "alert_message": "Airspeed is too low/high for ice protection (TKS)",
+        "situations": [],
         "steps": [
             {
                 "instruction": "Airspeed",
@@ -5577,6 +5662,7 @@
         "alert": "ANTI ICE HEAT",
         "alert_type": null,
         "alert_message": "Stall warning/AoA heater has failed",
+        "situations": [],
         "steps": [
             {
                 "instruction": "STALL VANE HEAT Circuit Breaker",
@@ -5619,6 +5705,7 @@
         "alert": "ANTI ICE LEVEL",
         "alert_type": null,
         "alert_message": "Right/Left tank fluid quantity is unreliable (TKS)",
+        "situations": [],
         "steps": [
             {
                 "instruction": "Revert to manual control of the fluid source to control the fluid level quantity.",
@@ -5670,6 +5757,7 @@
         "alert": "AOA FAIL",
         "alert_type": null,
         "alert_message": "Dynamic stall speed band is unavailable",
+        "situations": [],
         "steps": [
             {
                 "instruction": "Angle of Attack signal has failed. This signal is used to calculate and display a dynamic stall speed awareness band (red band) on airspeed tape. With a failed AOA signal, the low speed red band extends to a fixed value of 61 knots.",
@@ -5688,6 +5776,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Power Lever",
@@ -5714,6 +5803,7 @@
         "alert": "PARK BRAKE",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Parking Brake",
@@ -5740,6 +5830,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Switches, Controls",
@@ -5790,6 +5881,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Best Glide or Landing Speed",
@@ -5881,6 +5973,9 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [
+            "Engine Failed"
+        ],
         "steps": [
             {
                 "instruction": "Best Glide Speed",
@@ -5971,6 +6066,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "BAT 1 and BAT 2 Switches",
@@ -6077,6 +6173,9 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [
+            "Cabin Fire"
+        ],
         "steps": [
             {
                 "instruction": "BAT 1, ALT 1, and ALT 2 Switches",
@@ -6207,6 +6306,9 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [
+            "Engine Fire"
+        ],
         "steps": [
             {
                 "instruction": "Mixture",
@@ -6273,6 +6375,9 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [
+            "Wing Fire"
+        ],
         "steps": [
             {
                 "instruction": "Pitot Heat Switch",
@@ -6331,6 +6436,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Mixture",
@@ -6397,6 +6503,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Air Conditioner (if installed)",
@@ -6505,6 +6612,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Power Lever",
@@ -6539,6 +6647,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Best Glide Speed",
@@ -6550,7 +6659,7 @@
             },
             {
                 "instruction": "Radio",
-                "action": "TRANSMIT (1215 MHZ) MAYDAY GIVING LOCATION AND INTENTIONS",
+                "action": "TRANSMIT (121.5 MHZ) MAYDAY GIVING LOCATION AND INTENTIONS",
                 "is_conditional": false,
                 "indent_level": 0,
                 "step_number": "2",
@@ -6637,10 +6746,11 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Radio",
-                "action": "TRANSMIT (1215 MHZ) MAYDAY GIVING LOCATION AND INTENTIONS",
+                "action": "TRANSMIT (121.5 MHZ) MAYDAY GIVING LOCATION AND INTENTIONS",
                 "is_conditional": false,
                 "indent_level": 0,
                 "step_number": "1",
@@ -6687,6 +6797,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Flaps",
@@ -6721,6 +6832,9 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [
+            "Partial Power Loss"
+        ],
         "steps": [
             {
                 "instruction": "Air Conditioner (if installed)",
@@ -6787,6 +6901,7 @@
         "alert": "OIL PRESS",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Oil Pressure Gauge",
@@ -6838,6 +6953,7 @@
         "alert": "OIL TEMP",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Power",
@@ -6897,6 +7013,7 @@
         "alert": "CHT",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Power Lever",
@@ -6947,6 +7064,7 @@
         "alert": "CHT",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Power Lever",
@@ -7047,6 +7165,9 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [
+            "Manifold Pressure is dropping"
+        ],
         "steps": [
             {
                 "instruction": "Power",
@@ -7082,7 +7203,7 @@
             },
             {
                 "instruction": "Radio",
-                "action": "ADVISE ATC LANDING IS URGENT OR TRANSMIT (1215 MHZ) MAYDAY GIVING LOCATION AND INTENTIONS WHEN WORKLOAD PERMITS",
+                "action": "ADVISE ATC LANDING IS URGENT OR TRANSMIT (121.5 MHZ) MAYDAY GIVING LOCATION AND INTENTIONS WHEN WORKLOAD PERMITS",
                 "is_conditional": false,
                 "indent_level": 0,
                 "step_number": "5",
@@ -7113,10 +7234,11 @@
         "alert": "MAN PRESSURE",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Power Lever",
-                "action": "REDUCE MAP TO LESS THAN 365 INHG",
+                "action": "REDUCE MAP TO LESS THAN 36.5 IN.HG",
                 "is_conditional": false,
                 "indent_level": 0,
                 "step_number": "1",
@@ -7155,10 +7277,11 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Power Lever",
-                "action": "REDUCE TO 305 INHG OR LESS",
+                "action": "REDUCE TO 30.5 IN.HG OR LESS",
                 "is_conditional": false,
                 "indent_level": 0,
                 "step_number": "1",
@@ -7197,6 +7320,7 @@
         "alert": "TIT",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Mixture",
@@ -7248,6 +7372,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Similar Gauges",
@@ -7274,10 +7399,11 @@
         "alert": "RPM",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Power Lever",
-                "action": "REDUCE BY 2 INHG MANIFOLD PRESSURE",
+                "action": "REDUCE BY 2 IN.HG MANIFOLD PRESSURE",
                 "is_conditional": false,
                 "indent_level": 0,
                 "step_number": "1",
@@ -7309,7 +7435,7 @@
             },
             {
                 "instruction": "Power Lever",
-                "action": "REDUCE BELOW 34 INHG FOR CLIMB, BELOW 305 INHG FOR CRUISE",
+                "action": "REDUCE BELOW 34 IN.HG FOR CLIMB, BELOW 30.5 IN.HG FOR CRUISE",
                 "is_conditional": false,
                 "indent_level": 0,
                 "step_number": "3",
@@ -7356,6 +7482,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Power Lever",
@@ -7398,6 +7525,7 @@
         "alert": "FUEL LOW LEFT",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Fuel Quantity Gauges",
@@ -7440,6 +7568,7 @@
         "alert": "FUEL LOW RIGHT",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Fuel Quantity Gauges",
@@ -7482,6 +7611,7 @@
         "alert": "FUEL LOW TOTAL",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Fuel Quantity Gauges",
@@ -7542,6 +7672,7 @@
         "alert": "FUEL IMBALANCE",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Fuel Quantity Gauges",
@@ -7600,6 +7731,7 @@
         "alert": "FUEL FLOW",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "If warning occurs during takeoff role:",
@@ -7658,6 +7790,7 @@
         "alert": "FUEL FLOW",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Mixture Lever .. ADJUST FUEL FLOW TO TOP OF GREEEN ARC",
@@ -7684,6 +7817,7 @@
         "alert": "M BUS 1",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "ALT 1 Switch",
@@ -7734,6 +7868,7 @@
         "alert": "M BUS 2",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Main Bus 1 Voltage (M1)",
@@ -7824,6 +7959,7 @@
         "alert": "ESS BUS",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Essential Bus Voltage (ESS)",
@@ -7915,6 +8051,7 @@
         "alert": "CO LVL HIGH",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Air Conditioner (if installed)",
@@ -8014,6 +8151,7 @@
         "alert": "OXYGEN FAULT",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Oxygen Flow Rate",
@@ -8162,6 +8300,7 @@
         "alert": "OXYGEN QTY",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Oxygen Pressure and Flow Rate",
@@ -8220,6 +8359,7 @@
         "alert": "OXYGEN RQD",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Oxygen System",
@@ -8262,6 +8402,9 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [
+            "Anti Ice Failed"
+        ],
         "steps": [
             {
                 "instruction": "ICE PROTECT 1 and 2 Circuit Breakers",
@@ -8385,6 +8528,7 @@
         "alert": "ANTI ICE QTY",
         "alert_type": null,
         "alert_message": "Fluid quantity is low (TKS)",
+        "situations": [],
         "steps": [
             {
                 "instruction": "Icing Conditions",
@@ -8403,6 +8547,7 @@
         "alert": "AOA OVERHEAT",
         "alert_type": null,
         "alert_message": "AOA probe is overheated",
+        "situations": [],
         "steps": [
             {
                 "instruction": "PITOT HEAT Switch",
@@ -8429,6 +8574,7 @@
         "alert": "ANTI ICE CTL",
         "alert_type": null,
         "alert_message": "Tank valves cannot be controlled (closed) (TKS)",
+        "situations": [],
         "steps": [
             {
                 "instruction": "Icing Conditions",
@@ -8447,6 +8593,7 @@
         "alert": "ANTI ICE QTY",
         "alert_type": null,
         "alert_message": "Left and right fluid quantities unknown (TKS)",
+        "situations": [],
         "steps": [
             {
                 "instruction": "Both fluid quantities are unknown and both tanks are closed.",
@@ -8481,6 +8628,7 @@
         "alert": "FLAPS ICE",
         "alert_type": null,
         "alert_message": "Full flaps prohibited in icing conditions",
+        "situations": [],
         "steps": [
             {
                 "instruction": "Flaps",
@@ -8499,11 +8647,14 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [
+            "AHRS Failed"
+        ],
         "steps": [
             {
                 "instruction": "Verify Avionics System has switched to functioning AHRS.",
                 "action": "",
-                "is_conditional": true,
+                "is_conditional": false,
                 "indent_level": 0,
                 "step_number": "1",
                 "sub_steps": []
@@ -8549,6 +8700,9 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [
+            "ADC Failed"
+        ],
         "steps": [
             {
                 "instruction": "Failed ADAHRS Circuit Breaker",
@@ -8591,6 +8745,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Display Backup",
@@ -8617,6 +8772,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Power Lever",
@@ -8683,6 +8839,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Power Lever Movement",
@@ -8733,6 +8890,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Power Lever",
@@ -8791,6 +8949,7 @@
         "alert": "BRAKE TEMP",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Stop aircraft and allow the brakes to cool.",
@@ -8809,6 +8968,7 @@
         "alert": "START ENGAGED",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Ignition Switch",
@@ -8867,6 +9027,7 @@
         "alert": "START ENGAGED",
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Ignition Switch",
@@ -8909,6 +9070,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Engine",
@@ -8943,6 +9105,7 @@
         "alert": null,
         "alert_type": null,
         "alert_message": null,
+        "situations": [],
         "steps": [
             {
                 "instruction": "Activation Handle Cover",

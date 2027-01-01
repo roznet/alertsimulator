@@ -112,7 +112,7 @@ Each is one or two PRs and leaves the app working.
 | 2. Notifications | Findings 5 to 8, new content, actions, sounds | Checked on a phone: locked, killed, in front, Focus on, icon instead of banner |
 | 3. Screens | CAS full screen, controls, checklist, iPad | Works at the largest text sizes and in landscape |
 | 4. History | Alerts given, "review this one", draws that favour those | |
-| 5. Data | Checklists for SF50 and S22TG7, checklists for situations, source in a text format that can be reviewed in a diff | |
+| 5. Data | Checklists for SF50 and S22TG7 (situations of the S22TG6: done), source in a text format that can be reviewed in a diff | |
 
 Phases 0 to 2 are worth a release (1.4) by themselves.
 

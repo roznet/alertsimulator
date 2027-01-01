@@ -652,6 +652,7 @@ Serials w/ FIKI:
 
 ##Abnormal Landings
 ###Landing With Failed Brakes One brake inoperative
+Situation: Brake failed
 1. Land on the side of runway corresponding to the inoperative brake.
 2. Maintain directional control using rudder and working brake.
 ###Landing With Failed Brakes Both brakes inoperative
@@ -661,10 +662,12 @@ Serials w/ FIKI:
 4. Perform Emergency Engine Shutdown on Ground Checklist.
 
 ###Landing With Flat Tire Main Gear
+Situation: Main Gear Flat Tire
 1. Land on the side of the runway corresponding to the good tire.
 2. Maintain directional control with the brakes and rudder.
 3. Do not taxi. Stop the airplane and perform a normal engine shutdown.
 ###Landing With Flat Tire Nose Gear
+Situation: Nose Gear Flat Tire
 1. Land in the center of the runway.
 2. Hold the nosewheel off the ground as long as possible.
 3. Do not taxi. Stop the airplane and perform a normal engine shutdown.
@@ -960,6 +963,8 @@ PITOT HEAT REQD
 
 ##Flight Control System
 ###Electric Trim/Autopilot Failure
+Situation: Autopilot Failed
+Situation: Electric Trim Failed
 1. Airplane Control..........................................MAINTAIN MANUALLY
 2. Autopilot (if engaged)................................................. DISENGAGE
 If Problem Is Not Corrected:
@@ -1095,6 +1100,7 @@ c. Oxygen Flow Rates......................................................CHECK
 
 ##Anti-Ice System (Serials w/ FIKI)
 ###Windshield De-Ice System Malfunction
+Situation: Windshield ice but not wings
 1. ICE PROTECT 1 Circuit Breaker ........................................ CYCLE
 2. Fluid Quantity .................................... SWITCH TO FULLER TANK
 3. WIND SHLD Push-Button......................... PRESS AS REQUIRED
@@ -1107,6 +1113,7 @@ c. Execute a forward slip as required for visibility.
 d. Avoid taxiing without adequate forward visibility.
 
 ###Heated Lift Transducer Malfunction
+Situation: Lift Transducer has ice
 If ice forms on lift transducer vane:
 1. STALL VANE HEAT Circuit Breaker.................................... CYCLE
 2. PITOT HEAT Switch............................................. CYCLE OFF, ON
@@ -1310,6 +1317,7 @@ c. Seat Belts................................................ENSURE SECURED
 d. BAT 1, BAT 2, ALT 1, and ALT 2 Switches ........................ OFF
 
 ###Engine Failure In Flight
+Situation: Engine Failed
 1. Best Glide Speed........................................................ ESTABLISH
 2. Fuel Selector ........................................................SWITCH TANKS
 3. Ignition Switch ........................................................ CHECK, BOTH
@@ -1347,6 +1355,7 @@ If engine starts:
 
 ##Smoke and Fire
 ###Cabin Fire In Flight
+Situation: Cabin Fire
 1. BAT 1, ALT 1, and ALT 2 Switches ........................OFF, AS REQ’D
 2. Fire Extinguisher.............................................................ACTIVATE
 3. AVIONICS Switch .................................................................... OFF
@@ -1364,6 +1373,7 @@ If setting master switches off eliminated source of fire or fumes and airplane i
 14. Land as soon as possible.
 
 ###Engine Fire In Flight
+Situation: Engine Fire
 1. Mixture.............................................................................. CUTOFF
 2. Fuel Pump ............................................................................... OFF
 3. Fuel Selector ........................................................................... OFF
@@ -1379,6 +1389,7 @@ If setting master switches off eliminated source of fire or fumes and airplane i
 
 
 ###Wing Fire In Flight
+Situation: Wing Fire
 1. Pitot Heat Switch ..................................................................... OFF
 2. Navigation Light Switch ........................................................... OFF
 3. Landing Light ........................................................................... OFF
@@ -1455,6 +1466,7 @@ c. Oxygen Flow Rate................................................... MAXIMUM
 
 ##Engine System
 ###Engine Partial Power Loss
+Situation: Partial Power Loss
 1. Air Conditioner (if installed) ..................................................... OFF
 2. Fuel Pump ................................................... HIGH BOOST/PRIME
 3. Fuel Selector ........................................................SWITCH TANKS
@@ -1526,6 +1538,7 @@ a. Land as soon as possible.
 
 ##Turbocharger System Emergencies
 ###Unexpected Loss Of Manifold Pressure
+Situation: Manifold Pressure is dropping
 1. Power .......ADJUST TO MINIMUM REQUIRED FOR SUSTAINED FLIGHT
 2. Mixture ........... ADJUST FOR EGTS BETWEEN 1300 TO 1400 ºF
 3. Descend to MINIMUM SAFE ALTITUDE from which a landing may be safely accomplished.
@@ -1814,6 +1827,7 @@ OXYGEN RQD
 
 ##Anti-Ice System (Serials w/ FIKI)
 ###Anti-Ice System Failure / Excessive Ice Accumulation
+Situation: Anti Ice Failed
 1. ICE PROTECT 1 and 2 Circuit Breakers ................................. SET
 2. Fluid Quantity .................................... SWITCH TO FULLER TANK
 3. WIND SHLD Push-Button................................................... PRESS
@@ -1891,6 +1905,7 @@ PFD Alerts Window: “Full flaps prohibited in icing conditions”
 
 ##Integrated Avionics System Emergencies
 ###Attitude & Heading Reference System (AHRS) Failure
+Situation: AHRS Failed
 1. Verify Avionics System has switched to functioning AHRS.
 If not, manually switch to functioning AHRS and attempt to bring failed AHRS back on-line:
 2. Failed ADAHRS Circuit Breaker .............................................. SET
@@ -1898,6 +1913,7 @@ If open, reset (close) circuit breaker. If circuit breaker opens again, do not r
 3. Be prepared to revert to Standby Instruments (Attitude, Heading).
 
 ###Air Data Computer (ADC) Failure
+Situation: ADC Failed
 1. Failed ADAHRS Circuit Breaker .............................................. SET
 If open, reset (close) circuit breaker. If circuit breaker opens again, do not reset.
 2. Revert to Standby Instruments (Altitude, Airspeed).

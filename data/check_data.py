@@ -7,7 +7,9 @@ Check the data bundled in the app. Run by CI on every push.
 Fails when:
 - AlertsToSimulate.json differs from AlertsToSimulate.xlsx, or its version can't be read by the app
 - an alert has a missing field, an unknown value, or a uid used twice
-- a warning or caution that can be drawn has no checklist, or several, and isn't listed in
+- a checklist file differs from what extract_checklists.py makes of its text, or has lost a decimal point
+- a checklist is linked to a situation that isn't in the alerts
+- a warning, caution or situation that can be drawn has no checklist, or several, and isn't listed in
   known_checklist_gaps.json (only for aircraft that have a checklist file)
 - known_checklist_gaps.json lists something that is no longer true
 
@@ -15,7 +17,9 @@ Spaces around messages are counted, not refused.
 """
 
 import json
+import re
 import sys
+import tempfile
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -73,17 +77,18 @@ def check_spreadsheet(alerts):
 
 
 def checklist_gaps(alerts):
-    """uid: checklist titles, for drawable warnings and cautions that don't have exactly one checklist."""
+    """uid: checklist titles, for drawable warnings, cautions and situations that don't have exactly one checklist."""
     gaps = {}
     for path in sorted(DATA.glob('*-Checklists.json')):
         aircraft = path.name.removesuffix('-Checklists.json')
         checklists = load(path.name)
         for alert in alerts:
-            if (alert['aircraftName'] != aircraft or alert['alertType'] != 'cas'
+            if (alert['aircraftName'] != aircraft or alert['alertType'] == 'memory'
                     or alert['priority'] == 'none' or alert['category'] == 'normal'):
                 continue
             titles = [c['title'] for c in checklists
-                      if (c['alert'] or '').strip() == alert['message'].strip()
+                      if (alert['message'].strip() in c['situations'] if alert['alertType'] == 'situation'
+                          else (c['alert'] or '').strip() == alert['message'].strip())
                       and c['section'].lower() == alert['category']]
             if len(titles) != 1:
                 gaps[str(alert['uid'])] = {'message': alert['message'].strip(), 'checklists': titles}
@@ -104,12 +109,41 @@ def check_checklists(alerts):
     return errors
 
 
+def steps_text(steps):
+    return ' '.join(f"{s['instruction']} {s['action']} {steps_text(s['sub_steps'])}" for s in steps)
+
+
+def check_checklist_source(alerts):
+    """The checklist files are what the script makes of their text, with every decimal number and no unknown situation."""
+    from extract_checklists import ChecklistParser
+    errors = []
+    for path in sorted(DATA.glob('*-Checklists.json')):
+        checklists = load(path.name)
+        source = path.with_suffix('.txt')
+        with tempfile.TemporaryDirectory() as folder:
+            made = Path(folder) / path.name
+            ChecklistParser().parse_checklist(str(source), str(made))
+            if json.loads(made.read_text(encoding='utf-8')) != checklists:
+                errors.append(f'{path.name} differs from {source.name}. Run extract_checklists.py')
+        decimal = re.compile(r'(?<![\d.])\d+\.\d+(?![\d.])')
+        lost = Counter(decimal.findall(source.read_text(encoding='utf-8')))
+        lost -= Counter(decimal.findall(' '.join(steps_text(c['steps']) for c in checklists)))
+        if lost:
+            errors.append(f'{path.name} has lost decimal numbers: {dict(lost)}')
+        aircraft = path.name.removesuffix('-Checklists.json')
+        known = {a['message'].strip() for a in alerts if a['aircraftName'] == aircraft and a['alertType'] == 'situation'}
+        for checklist in checklists:
+            for situation in set(checklist['situations']) - known:
+                errors.append(f"{path.name}: {checklist['title']} is linked to {situation!r}, not a situation of {aircraft}")
+    return errors
+
+
 def main():
     data = load('AlertsToSimulate.json')
     alerts = data['alerts']
     errors = check_alerts(data)
     if not errors:
-        errors = check_spreadsheet(alerts) + check_checklists(alerts)
+        errors = check_spreadsheet(alerts) + check_checklists(alerts) + check_checklist_source(alerts)
     spaces = sum(a['message'] != a['message'].strip() for a in alerts if isinstance(a.get('message'), str))
     print(f'{len(alerts)} alerts, {spaces} messages with spaces around them')
     for error in errors:

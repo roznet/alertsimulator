@@ -32,7 +32,7 @@ It must be right in the CAS window, the softkey and the notification.
    "Memory items" or "Quiz", in violet or green, colours the display doesn't use. **Clear** closes it. (Owner's decision, 2027-01-01.)
 
 A new alert takes the place of the one before, so the pilot always lands on the one they tapped. The aircraft would list both.
-**Checklist** is dimmed when the app has none, which includes all situations.
+**Checklist** is dimmed when the app has none. All S22TG6 situations have one.
 
 Flashing on every new alert, and the softkey acknowledging it, are assumptions: the page only says so for a rise in level. Owner to confirm.
 
