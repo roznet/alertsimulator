@@ -27,3 +27,7 @@ Key exports: `PFDView`, `SoftkeyBar`, `AnswerPanel`, `PFDLayout`, `CASLevel`
 ### modernization
 Review of the app (2026-12) and proposed plan: findings by severity, target design, phases, open decisions, and what is done.
 → Full doc: modernization.md
+
+### release
+Steps to put a version in the App Store, and the texts of its page.
+→ Full doc: release.md
